@@ -116,17 +116,6 @@
     "passes": false
   },
   {
-    "id": "F11",
-    "category": "model",
-    "description": "Man City sanction scenario gives p_with_city from the same simulations",
-    "steps": [
-      "Set p_city to 0 and check that p_with_city equals p_football",
-      "Set p_city to 1 and check that p_with_city equals P(United in bottom 2 of the other 19)",
-      "Check that the value of p_city and its source show in the output"
-    ],
-    "passes": false
-  },
-  {
     "id": "F12",
     "category": "validation",
     "description": "Backtest on 2022-23 to 2025-26 scores the model against baselines and picks the settings",
@@ -147,7 +136,7 @@
     "description": "Today's Man Utd number is computed and explained next to Opta and Kalshi",
     "steps": [
       "Run one update with the tuned settings",
-      "Write today's p_football and p_with_city with Opta and Kalshi values to reports/backtest.md",
+      "Write today's p_football with Opta and Kalshi values to reports/backtest.md",
       "If our number is outside the range from Kalshi to Opta, write down the reason"
     ],
     "passes": false
@@ -201,7 +190,7 @@
   {
     "id": "F18",
     "category": "site",
-    "description": "Web page shows the headline, season chart, next match, points target, City note and sources",
+    "description": "Web page shows the headline, season chart, next match, points target and sources",
     "steps": [
       "Serve site/ locally and open it in a browser",
       "Check the three headline numbers match latest.json",

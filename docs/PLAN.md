@@ -1,7 +1,7 @@
 # Man Utd Relegation Tracker — Plan
 
 Date: 2026-12-14
-Status: draft, waiting for approval
+Status: approved 2026-12-14
 
 ## 1. Goal
 
@@ -72,30 +72,15 @@ For each match, the expected goals of the home team are:
 
 ### 3.4 Outputs for each run
 
-- P(United relegated). This is the headline number.
+- P(United relegated). This is the headline number (`p_football`).
 - P(United finishes in each position 1–20).
 - Distribution of United's final points.
 - **Points target:** P(relegated | United finish on k points), for each k.
 - **Next match:** United's chance to win, draw or lose, and P(relegated) for each of the three results. We get these from the same simulations, by splitting them by that match result. No extra runs are needed.
 
-### 3.5 Man City sanction risk
+### 3.5 Out of scope: Man City sanction
 
-Man City were found guilty on 114 of 115 charges (September 2026). The appeal is open. Kalshi gives City about 46% to be relegated, and that can only come from a sanction. If City go down because of a sanction, they take one of the three places. Then United go down only if they finish in the bottom two of the other 19 teams.
-
-Opta's table seems to ignore this risk (City show 0% for 18th–20th). The model computes both outcomes from the same simulations:
-
-- `p_football`: United finish 18th–20th on the pitch.
-- `p_with_city`: `(1 − p_city) × p_football + p_city × P(United in bottom 2 of the other 19)`.
-
-`p_city` is one value in `config/model.json`.
-
-> **Decision needed (D1):** which number is the headline?
-> - **Option A (recommended):** headline = `p_football`. It compares directly with Opta. The page shows `p_with_city` below it with a short note.
-> - **Option B:** headline = `p_with_city`. It compares directly with Kalshi, which already prices City's risk.
->
-> **Decision needed (D2):** where does `p_city` come from?
-> - **Option A (recommended):** a manual value in config, with a source link. We change it when news changes.
-> - **Option B:** read Kalshi's City price each run. This is automatic, but it makes our number depend on the market.
+We do not model the result of Man City's 115-charges case (decision of 2026-12-14). The model uses only results on the pitch and points deductions that are already applied. Kalshi prices the City case into its market, so part of the gap between Kalshi and our number can come from it. The page says this in one line.
 
 ### 3.6 History for the whole season (backfill)
 
@@ -134,8 +119,7 @@ Sections, top to bottom:
 2. **Season chart:** three lines from August to today. United's results are markers on the x-axis (W/D/L, score, opponent). Hover shows the values.
 3. **Next match:** opponent, date, our W/D/L chances, and "relegation chance if United win / draw / lose".
 4. **Points target:** a small chart of P(relegated) for each final points total, with "about X points is safe" marked.
-5. **City note:** the `p_with_city` number and a short explanation.
-6. **Method and sources:** a short text, links to Opta and Kalshi, and the time of the last update.
+5. **Method and sources:** a short text, links to Opta and Kalshi, and the time of the last update.
 
 The page uses plain HTML, CSS and JavaScript, with one small chart library from a CDN.
 
@@ -156,7 +140,7 @@ manutd_relegation/
   feature_list.json
   requirements.txt
   config/
-    model.json                 # half_life, shrinkage, sigma, n_sims, p_city
+    model.json                 # half_life, shrinkage, sigma, n_sims
     points_deductions.json     # by season and team
     team_names.json            # map FPL / football-data / Kalshi / Opta names to one id
   src/relegation/
