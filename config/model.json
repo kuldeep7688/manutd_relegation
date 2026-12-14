@@ -1,0 +1,10 @@
+{
+  "half_life_days": 180,
+  "ridge": 2.0,
+  "sigma": 0.10,
+  "xg_weight": 0.5,
+  "window_seasons": 3,
+  "n_sims": 20000,
+  "backfill_sims": 10000,
+  "seed": 2026
+}
