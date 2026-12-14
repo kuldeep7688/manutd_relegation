@@ -132,23 +132,35 @@ def leave_one_season_out(rel: pd.DataFrame) -> pd.DataFrame:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--write-config", action="store_true")
+    ap.add_argument("--write-config", action="store_true", help="save the best settings of all runs")
+    ap.add_argument("--grid", help="JSON grid that replaces GRID, e.g. '{\"ridge\": [20, 40]}' (other keys keep GRID)")
+    ap.add_argument("--tag", default="", help="suffix for the output files, so runs can be combined")
     args = ap.parse_args()
     from relegation.data import load_all
 
-    base = load_params()
     history, _ = load_all()
-    rel, matches = run(history, base)
+    base = load_params()
+    grid = {**GRID, **json.loads(args.grid)} if args.grid else GRID
+    rel, matches = run(history, base, grid=grid)
     REPORTS.mkdir(exist_ok=True)
-    rel.to_csv(REPORTS / "backtest_relegation.csv", index=False)
-    matches.to_csv(REPORTS / "backtest_matches.csv", index=False)
-    summary = summarise(rel)
+    rel.to_csv(REPORTS / f"backtest_relegation{args.tag}.csv", index=False)
+    matches.to_csv(REPORTS / f"backtest_matches{args.tag}.csv", index=False)
+    rel_all, _ = load_results()
+    summary = summarise(rel_all)
     print(summary.head(12).to_string())
-    best = summary.index[0]
-    if args.write_config and best.startswith("hl"):
+    best = summary[summary.index.str.startswith("hl")].index[0]
+    if args.write_config:
         base.update(parse_model_name(best))
         (CONFIG / "model.json").write_text(json.dumps(base, indent=2) + "\n")
         print("wrote", base)
+
+
+def load_results() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """All backtest runs combined (files backtest_relegation*.csv)."""
+    rel = pd.concat([pd.read_csv(f, dtype={"season": str}) for f in sorted(REPORTS.glob("backtest_relegation*.csv"))])
+    mat = pd.concat([pd.read_csv(f, dtype={"season": str}) for f in sorted(REPORTS.glob("backtest_matches*.csv"))])
+    keys_r, keys_m = ["season", "mw", "model", "team"], ["season", "mw", "model", "ours", "market"]
+    return rel.drop_duplicates(keys_r).reset_index(drop=True), mat.drop_duplicates(keys_m).reset_index(drop=True)
 
 
 if __name__ == "__main__":

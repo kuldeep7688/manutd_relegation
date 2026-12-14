@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T06:19:17.678440+00:00",
+ "updated": "2026-12-14T06:25:56.213444+00:00",
  "team": "MUN",
  "model": {
   "p_relegated": 0.21915,
@@ -195,13 +195,218 @@
   "points_of_17th": 13,
   "gap_to_17th": 2
  },
+ "tightness": {
+  "games": 14,
+  "current": {
+   "season": "2627",
+   "spread": 23,
+   "std": 5.82,
+   "draw_rate": 0.3,
+   "teams": 20
+  },
+  "n_seasons": 27,
+  "rank_spread": 4,
+  "rank_std": 3,
+  "rank_draws": 5,
+  "seasons": [
+   {
+    "season": "0001",
+    "spread": 26,
+    "std": 6.37,
+    "draw_rate": 0.275,
+    "teams": 20
+   },
+   {
+    "season": "0102",
+    "spread": 23,
+    "std": 5.97,
+    "draw_rate": 0.329,
+    "teams": 20
+   },
+   {
+    "season": "0203",
+    "spread": 20,
+    "std": 5.76,
+    "draw_rate": 0.239,
+    "teams": 20
+   },
+   {
+    "season": "0304",
+    "spread": 24,
+    "std": 6.77,
+    "draw_rate": 0.257,
+    "teams": 20
+   },
+   {
+    "season": "0405",
+    "spread": 23,
+    "std": 7.07,
+    "draw_rate": 0.321,
+    "teams": 20
+   },
+   {
+    "season": "0506",
+    "spread": 32,
+    "std": 7.6,
+    "draw_rate": 0.2,
+    "teams": 20
+   },
+   {
+    "season": "0607",
+    "spread": 26,
+    "std": 6.64,
+    "draw_rate": 0.264,
+    "teams": 20
+   },
+   {
+    "season": "0708",
+    "spread": 30,
+    "std": 8.83,
+    "draw_rate": 0.264,
+    "teams": 20
+   },
+   {
+    "season": "0809",
+    "spread": 22,
+    "std": 5.92,
+    "draw_rate": 0.225,
+    "teams": 20
+   },
+   {
+    "season": "0910",
+    "spread": 29,
+    "std": 6.96,
+    "draw_rate": 0.204,
+    "teams": 20
+   },
+   {
+    "season": "1011",
+    "spread": 19,
+    "std": 5.24,
+    "draw_rate": 0.329,
+    "teams": 20
+   },
+   {
+    "season": "1112",
+    "spread": 29,
+    "std": 8.24,
+    "draw_rate": 0.236,
+    "teams": 20
+   },
+   {
+    "season": "1213",
+    "spread": 28,
+    "std": 6.99,
+    "draw_rate": 0.336,
+    "teams": 20
+   },
+   {
+    "season": "1314",
+    "spread": 26,
+    "std": 7.16,
+    "draw_rate": 0.221,
+    "teams": 20
+   },
+   {
+    "season": "1415",
+    "spread": 26,
+    "std": 6.76,
+    "draw_rate": 0.286,
+    "teams": 20
+   },
+   {
+    "season": "1516",
+    "spread": 24,
+    "std": 6.73,
+    "draw_rate": 0.279,
+    "teams": 20
+   },
+   {
+    "season": "1617",
+    "spread": 25,
+    "std": 7.3,
+    "draw_rate": 0.257,
+    "teams": 20
+   },
+   {
+    "season": "1718",
+    "spread": 31,
+    "std": 8.24,
+    "draw_rate": 0.236,
+    "teams": 20
+   },
+   {
+    "season": "1819",
+    "spread": 30,
+    "std": 9.07,
+    "draw_rate": 0.214,
+    "teams": 20
+   },
+   {
+    "season": "1920",
+    "spread": 32,
+    "std": 7.35,
+    "draw_rate": 0.271,
+    "teams": 20
+   },
+   {
+    "season": "2021",
+    "spread": 29,
+    "std": 7.57,
+    "draw_rate": 0.221,
+    "teams": 20
+   },
+   {
+    "season": "2122",
+    "spread": 26,
+    "std": 7.11,
+    "draw_rate": 0.279,
+    "teams": 20
+   },
+   {
+    "season": "2223",
+    "spread": 27,
+    "std": 7.19,
+    "draw_rate": 0.243,
+    "teams": 20
+   },
+   {
+    "season": "2324",
+    "spread": 28,
+    "std": 7.95,
+    "draw_rate": 0.207,
+    "teams": 20
+   },
+   {
+    "season": "2425",
+    "spread": 30,
+    "std": 7.21,
+    "draw_rate": 0.264,
+    "teams": 20
+   },
+   {
+    "season": "2526",
+    "spread": 31,
+    "std": 6.66,
+    "draw_rate": 0.207,
+    "teams": 20
+   },
+   {
+    "season": "2627",
+    "spread": 23,
+    "std": 5.82,
+    "draw_rate": 0.3,
+    "teams": 20
+   }
+  ]
+ },
  "kalshi": {
   "p": 0.175,
   "bid": 0.17,
   "ask": 0.18,
-  "last": 0.2,
+  "last": 0.18,
   "stale": false,
-  "fetched": "2026-12-14T06:19:17.678440+00:00",
+  "fetched": "2026-12-14T06:25:56.213444+00:00",
   "market": "KXEPLRELEGATION-27-MUN",
   "url": "https://kalshi.com/markets/kxeplrelegation/epl-relegation"
  },

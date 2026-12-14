@@ -35,3 +35,26 @@ def test_team_summary_has_next_match_what_if_and_positions():
     assert len(s["position_probs"]) == 20
     assert s["p_relegated"] == pytest.approx(sum(s["position_probs"][-3:]))
     assert s["expected_points"] > 0
+
+
+def _season(season, results):
+    rows, day = [], pd.Timestamp("2020-08-01")
+    for h, a, hg, ag in results:
+        rows.append(dict(season=season, date=day, home=h, away=a, hg=hg, ag=ag))
+        day += pd.Timedelta(days=1)
+    return rows
+
+
+def test_tightness_compares_spread_after_same_number_of_games():
+    from relegation.site_data import tightness
+    # season "a": one team wins everything (wide); season "b": all draws (tight)
+    a = _season("a", [("X", "Y", 2, 0), ("X", "Z", 2, 0), ("Y", "Z", 0, 0)])
+    b = _season("b", [("X", "Y", 1, 1), ("X", "Z", 1, 1), ("Y", "Z", 1, 1)])
+    c = _season("c", [("X", "Y", 1, 0), ("Z", "X", 1, 1)])  # current: X has 2 games, Y and Z have 1
+    hist = pd.DataFrame(a + b + c)
+    t = tightness(hist, "c")
+    assert t["games"] == 1
+    rows = {r["season"]: r for r in t["seasons"]}
+    assert rows["b"]["spread"] == 0
+    assert rows["a"]["draw_rate"] == pytest.approx(0.0)  # after 1 game each: X-Y only... per-team first game
+    assert t["rank_spread"] >= 1 and t["n_seasons"] == 3

@@ -8,7 +8,8 @@ import numpy as np
 import pandas as pd
 
 from relegation.backtest import (GRID, MATCHWEEKS, TEST_SEASONS, TIGHT_SEASONS, brier, calibration_table,
-                                 leave_one_season_out, log_loss, parse_model_name, summarise)
+                                 leave_one_season_out, load_results, log_loss, parse_model_name,
+                                 summarise)
 from relegation.paths import REPORTS, SITE_DATA
 
 BASELINES = {"baseline_equal": "Equal strength", "baseline_current_form": "This season only"}
@@ -41,8 +42,8 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
             f"({len(TEST_SEASONS)} seasons). Checkpoints: after matchweeks {', '.join(map(str, MATCHWEEKS))}. "
             "Each checkpoint uses only the matches and points deductions known at that date. "
             "We score the relegation chance of all 20 teams against what really happened.", ""]
-    out += [f"Grid: {', '.join(f'{k} {v}' for k, v in GRID.items())}. "
-            f"{len(grid_summary)} settings in total.", ""]
+    out += [f"Main grid: {', '.join(f'{k} {v}' for k, v in GRID.items())}, plus a second run around "
+            f"the edges of the first. {len(grid_summary)} settings in total.", ""]
 
     # 1. chosen settings
     out += ["## 1. Chosen settings", ""]
@@ -136,8 +137,7 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
 
 
 def main():
-    rel = pd.read_csv(REPORTS / "backtest_relegation.csv", dtype={"season": str})
-    matches = pd.read_csv(REPORTS / "backtest_matches.csv", dtype={"season": str})
+    rel, matches = load_results()
     latest_path = SITE_DATA / "latest.json"
     latest = json.loads(latest_path.read_text()) if latest_path.exists() else None
     (REPORTS / "backtest.md").write_text(build(rel, matches, latest))

@@ -14,7 +14,7 @@ from relegation.backfill import backfill
 from relegation.data import CURRENT, load_all
 from relegation.forecast import forecast, load_params, season_state
 from relegation.paths import SITE_DATA
-from relegation.site_data import team_summary
+from relegation.site_data import team_summary, tightness
 from relegation.sources import kalshi, opta
 
 TEAM = "MUN"
@@ -104,6 +104,7 @@ def run(rebuild: bool = False) -> None:
         "team": TEAM,
         "model": {**summary, "params": params},
         "table": _table_info(history, fixtures, asof),
+        "tightness": tightness(history, CURRENT),
         "kalshi": {**k_now, "market": kalshi.TICKER,
                    "url": "https://kalshi.com/markets/kxeplrelegation/epl-relegation"},
         "opta": {"p": float(o_last.p), "time": o_last.time.isoformat(), "source": o_last.source,

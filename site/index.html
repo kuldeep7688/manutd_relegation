@@ -194,6 +194,13 @@
     <div class="chart" id="points-chart"></div>
   </section>
 
+  <section class="card" aria-labelledby="h-tight">
+    <h2 id="h-tight">How tight is this season?</h2>
+    <p class="sub" id="tight-sub"></p>
+    <div class="chart" id="tight-chart"></div>
+    <p class="meta" id="tight-note"></p>
+  </section>
+
   <section class="card method" aria-labelledby="h-method">
     <h2 id="h-method">How this works</h2>
     <p><b>Our model</b> gives every team an attack and a defence rating, in the style of FiveThirtyEight's soccer model. The ratings come from Premier League results since 2023-24: recent matches count more, and this season's matches use a mix of goals and expected goals (xG). A Poisson model turns two ratings into scoreline chances. We then play the rest of the season <span id="n-sims">20,000</span> times and count how often United finish 18th, 19th or 20th. The model does not use betting odds, so it stays independent of the market.</p>
@@ -485,9 +492,53 @@ function renderPoints() {
   if (half && safe) $("points-sub").textContent = `With ${half.points} points United go down in fewer than half of our simulations; with ${safe.points}, in fewer than 1 in 10.`;
 }
 
+function renderTight() {
+  const T = DATA.latest.tightness;
+  if (!T) return;
+  const fs = (s) => "20" + s.slice(0, 2) + "-" + s.slice(2);
+  const cur = T.current;
+  $("tight-sub").textContent = `Gap between 1st and 20th after ${T.games} games, every Premier League season since 2000-01. ` +
+    `This season: ${cur.spread} points, ${ordinal(T.rank_spread)} smallest of ${T.n_seasons}.`;
+  $("tight-note").textContent = `${Math.round(cur.draw_rate * 100)}% of games so far have been draws (${ordinal(T.rank_draws)} most of ${T.n_seasons} seasons). ` +
+    `In a tight table more teams are in the relegation fight, so one result moves United's chance more. ` +
+    `Our model was tested on the tightest past seasons (2002-03, 2008-09, 2010-11) and still beat the simple baselines there.`;
+  const rows = T.seasons, box = $("tight-chart"); box.replaceChildren();
+  const W = Math.max(320, box.clientWidth), H = 180, m = {l: 32, r: 8, t: 10, b: 26};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Column chart of the points gap between 1st and 20th in each season"}, box);
+  const ymax = Math.ceil(Math.max(...rows.map((r) => r.spread)) / 10) * 10;
+  const y = (v) => m.t + (H - m.t - m.b) * (1 - v / ymax);
+  for (let v = 0; v <= ymax; v += 10) {
+    el("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css(v === 0 ? "--axis" : "--grid"), "stroke-width": 1}, svg);
+    text(svg, m.l - 6, y(v) + 4, v, {"text-anchor": "end"});
+  }
+  const band = (W - m.l - m.r) / rows.length, bw = Math.min(24, band - 2);
+  const tip = document.createElement("div"); tip.className = "tooltip"; box.appendChild(tip);
+  rows.forEach((r, i) => {
+    const cx = m.l + band * i + band / 2, top = y(r.spread), isCur = r.season === cur.season;
+    const g = el("g", {tabindex: 0}, svg);
+    const rad = Math.min(4, bw / 2);
+    el("path", {d: `M${cx - bw / 2},${y(0)}V${top + rad}Q${cx - bw / 2},${top} ${cx - bw / 2 + rad},${top}H${cx + bw / 2 - rad}Q${cx + bw / 2},${top} ${cx + bw / 2},${top + rad}V${y(0)}Z`,
+      fill: css(isCur ? "--series-1" : "--axis")}, g);
+    el("rect", {x: cx - band / 2, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent"}, g);
+    if (isCur) text(svg, cx, top - 4, r.spread, {"text-anchor": "middle", style: "fill:var(--text-primary);font-weight:600"});
+    if (i % Math.ceil(rows.length / 7) === 0 || isCur) text(svg, cx, H - 8, "'" + r.season.slice(0, 2), {"text-anchor": "middle"});
+    const show = () => {
+      tip.replaceChildren();
+      const b = document.createElement("div"); const st = document.createElement("b"); st.textContent = r.spread + " pts";
+      b.append(st, document.createTextNode(` gap, ${fs(r.season)}`));
+      const d = document.createElement("div"); d.className = "t-date"; d.textContent = `${Math.round(r.draw_rate * 100)}% draws after ${T.games} games`;
+      tip.append(b, d);
+      const bb = svg.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(0, cx * bb.width / W - 90), bb.width - 200) + "px"; tip.style.top = "0px"; tip.style.opacity = 1;
+    };
+    g.addEventListener("pointerenter", show); g.addEventListener("focus", show);
+    g.addEventListener("pointerleave", () => tip.style.opacity = 0); g.addEventListener("blur", () => tip.style.opacity = 0);
+  });
+}
+
 function render() {
   if (!DATA) return;
-  renderHeadline(); renderSeasonChart(); renderNext(); renderPoints();
+  renderHeadline(); renderSeasonChart(); renderNext(); renderPoints(); renderTight();
 }
 
 Promise.all([fetch("data/latest.json").then((r) => r.json()), fetch("data/history.json").then((r) => r.json())])

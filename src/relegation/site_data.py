@@ -1,4 +1,7 @@
 """Turn a simulation into the numbers that the web page shows."""
+import numpy as np
+import pandas as pd
+
 from relegation.simulate import SimResult
 
 
@@ -32,4 +35,39 @@ def team_summary(res: SimResult, team: str, fixtures: list[tuple[str, str]]) -> 
             "rel_if_loss": w["loss"]["p_relegated"],
         },
         "n_sims": int(pts.shape[0]),
+    }
+
+
+def _after_n_games(season_matches, n: int) -> dict:
+    """Points spread and draw rate over each team's first n games of a season."""
+    s = season_matches.sort_values("date", kind="stable")
+    home = pd.DataFrame({"date": s.date, "team": s.home, "gf": s.hg, "ga": s.ag})
+    away = pd.DataFrame({"date": s.date, "team": s.away, "gf": s.ag, "ga": s.hg})
+    tg = pd.concat([home, away]).sort_values("date", kind="stable")
+    tg = tg.groupby("team").head(n)
+    tg = tg[tg.groupby("team").team.transform("size") == n]
+    pts = np.select([tg.gf > tg.ga, tg.gf == tg.ga], [3, 1], 0)
+    table = pd.Series(pts, index=tg.team.to_numpy()).groupby(level=0).sum()
+    return {"spread": int(table.max() - table.min()), "std": round(float(table.std(ddof=0)), 2),
+            "draw_rate": round(float((tg.gf == tg.ga).mean()), 3), "teams": int(len(table))}
+
+
+def tightness(history: pd.DataFrame, season: str) -> dict:
+    """How tight `season` is, compared with every season in `history` after the same number of games."""
+    cur = history[history.season == season]
+    games = int(pd.concat([cur.home, cur.away]).value_counts().min())
+    rows = []
+    for s in sorted(history.season.unique()):
+        r = _after_n_games(history[history.season == s], games)
+        if r["teams"] >= 3:
+            rows.append({"season": s, **r})
+    me = next(r for r in rows if r["season"] == season)
+    return {
+        "games": games,
+        "current": me,
+        "n_seasons": len(rows),
+        "rank_spread": 1 + sum(r["spread"] < me["spread"] for r in rows),  # 1 = tightest
+        "rank_std": 1 + sum(r["std"] < me["std"] for r in rows),
+        "rank_draws": 1 + sum(r["draw_rate"] > me["draw_rate"] for r in rows),  # 1 = most draws
+        "seasons": rows,
     }
