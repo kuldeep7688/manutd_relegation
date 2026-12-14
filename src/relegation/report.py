@@ -32,6 +32,10 @@ def _score(d: pd.DataFrame) -> tuple[float, float]:
     return brier(d.p.to_numpy(), d.y.to_numpy()), log_loss(d.p.to_numpy(), d.y.to_numpy())
 
 
+def _ordinal(n: int) -> str:
+    return f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
     summary = summarise(rel)
     grid_summary = summary[summary.index.str.startswith("hl")]
@@ -102,9 +106,14 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
     trows = [("Our model (chosen settings)", *_score(tight[tight.model == best]))]
     trows += [(name, *_score(tight[tight.model == key])) for key, name in BASELINES.items()]
     out += ["## 6. Tight seasons", ""]
-    out += [f"2026-27 has one of the tightest tables after 14 games since 2000-01 (3rd of 25 by the spread "
-            f"of points). The seasons that were as tight or tighter: "
-            f"{', '.join(map(_fmt_season, TIGHT_SEASONS))}. Scores on those seasons only:", ""]
+    t = (latest or {}).get("tightness")
+    if t:
+        tighter = [_fmt_season(r["season"]) for r in t["seasons"] if r["spread"] < t["current"]["spread"]]
+        out += [f"After {t['games']} games, 2026-27 has a gap of {t['current']['spread']} points between 1st and "
+                f"20th: the {_ordinal(t['rank_spread'])} smallest of {t['n_seasons']} seasons since 2000-01 "
+                f"(by the standard deviation of points it is {_ordinal(t['rank_std'])}). "
+                f"Seasons with a smaller gap: {', '.join(tighter)}.", ""]
+    out += [f"Scores on the tight test seasons ({', '.join(map(_fmt_season, TIGHT_SEASONS))}) only:", ""]
     out += [_md(pd.DataFrame(trows, columns=["model", "brier", "log_loss"])), ""]
 
     # 7. match check
