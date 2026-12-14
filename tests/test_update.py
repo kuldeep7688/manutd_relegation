@@ -24,3 +24,13 @@ def test_collect_without_previous_value_gives_none():
         raise ConnectionError("down")
     out = collect(broken, previous=None, now=pd.Timestamp("2026-12-14", tz="UTC"))
     assert out["p"] is None and out["stale"] is True
+
+
+def test_to_json_turns_nan_into_null_and_is_strict():
+    import json
+    import math
+
+    from relegation.update import to_json
+    text = to_json({"a": float("nan"), "b": [1.5, math.nan], "c": "x"})
+    assert json.loads(text) == {"a": None, "b": [1.5, None], "c": "x"}
+    assert "NaN" not in text

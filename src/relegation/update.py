@@ -5,6 +5,7 @@ Run: python -m relegation.update [--rebuild-history]
 import argparse
 import hashlib
 import json
+import math
 import traceback
 
 import pandas as pd
@@ -26,6 +27,21 @@ def collect(fetch, previous: dict | None, now: pd.Timestamp) -> dict:
     except Exception as e:  # one broken source must not stop the update
         base = dict(previous or {"p": None, "fetched": None})
         return {**base, "stale": True, "error": f"{type(e).__name__}: {e}"}
+
+
+def _clean(x):
+    if isinstance(x, float) and math.isnan(x):
+        return None
+    if isinstance(x, dict):
+        return {k: _clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_clean(v) for v in x]
+    return x
+
+
+def to_json(obj) -> str:
+    """Strict JSON (browsers reject NaN): NaN becomes null."""
+    return json.dumps(_clean(obj), indent=1, allow_nan=False, default=float) + "\n"
 
 
 def _read(path) -> dict:
@@ -100,8 +116,8 @@ def run(rebuild: bool = False) -> None:
                  for r in o.itertuples()],
     }
     SITE_DATA.mkdir(parents=True, exist_ok=True)
-    (SITE_DATA / "latest.json").write_text(json.dumps(latest, indent=1, default=float) + "\n")
-    (SITE_DATA / "history.json").write_text(json.dumps(hist, indent=1, default=float) + "\n")
+    (SITE_DATA / "latest.json").write_text(to_json(latest))
+    (SITE_DATA / "history.json").write_text(to_json(hist))
     print(f"MUN relegation: model {summary['p_relegated']:.1%} | kalshi {k_now.get('p')} | opta {o_last.p:.1%}")
 
 
