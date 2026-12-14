@@ -21,7 +21,8 @@ def test_parse_fails_loudly_when_table_is_missing():
 
 def test_manual_history_has_date_value_and_source():
     h = opta.load_manual()
-    assert {"date", "p", "source"} <= set(h.columns)
+    assert {"time", "p", "source", "note"} <= set(h.columns)
     assert h.p.between(0, 1).all()
     assert h.source.str.startswith("http").all()
-    assert isinstance(h.date.iloc[0], pd.Timestamp)
+    assert isinstance(h.time.iloc[0], pd.Timestamp)
+    assert h.time.is_monotonic_increasing

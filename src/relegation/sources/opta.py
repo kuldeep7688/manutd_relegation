@@ -1,7 +1,7 @@
 """Opta Analyst supercomputer: Man Utd's chance to finish 18th, 19th or 20th.
 
 Automatic fetching of Opta's page is off. Values come from
-data/manual/opta_history.csv (one dated row per value, with a source link).
+data/manual/opta_history.csv (one timestamped row per value, with a source link).
 parse_html() reads a saved copy of the predictions page, to add a new row.
 """
 import re
@@ -39,5 +39,6 @@ def parse_html(html: str) -> dict:
 
 
 def load_manual() -> pd.DataFrame:
-    h = pd.read_csv(MANUAL / "opta_history.csv", parse_dates=["date"])
-    return h.rename(columns={"p_relegated": "p"}).sort_values("date").reset_index(drop=True)
+    h = pd.read_csv(MANUAL / "opta_history.csv")
+    h["time"] = pd.to_datetime(h["time"], utc=True)
+    return h.rename(columns={"p_relegated": "p"}).sort_values("time").reset_index(drop=True)

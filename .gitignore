@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 data/raw/
 .DS_Store
+reports/*.csv
+reports/*.log

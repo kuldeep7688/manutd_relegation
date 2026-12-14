@@ -1,2 +1,7 @@
-date,p_relegated,source
-2026-12-14,0.3835,https://theanalyst.com/competition/premier-league/predictions
+time,p_relegated,source,note
+2026-11-23T12:00:00Z,0.2748,https://talksport.com/football/4730926/man-united-premier-league-relegation-supercomputer-predicted-table/,after matchweek 11 (Liverpool 4-0 Man Utd)
+2026-11-30T12:00:00Z,0.3806,https://www.aljazeera.com/sports/2026/11/30/how-likely-are-manchester-united-to-be-relegated-premier-league,after matchweek 12 (Man Utd 0-4 Brentford)
+2026-12-02T12:00:00Z,0.362,https://www.skysports.com/football/news/13619517/will-man-utd-be-relegated-opta-and-sky-sports-supercomputers-rate-probability-of-going-down-before-coventry-clash,value before Newcastle away
+2026-12-02T23:00:00Z,0.394,https://www.skysports.com/football/news/13619517/will-man-utd-be-relegated-opta-and-sky-sports-supercomputers-rate-probability-of-going-down-before-coventry-clash,after Newcastle 2-1 Man Utd
+2026-12-03T18:00:00Z,0.413,https://theanalyst.com/articles/man-utd-premier-league-relegation-threat-stats,Opta article after the rest of the midweek round
+2026-12-14T12:00:00Z,0.3835,https://theanalyst.com/competition/premier-league/predictions,after matchweek 15 (Crystal Palace 2-1 Man Utd); 18th 13.85 + 19th 13.40 + 20th 11.10
