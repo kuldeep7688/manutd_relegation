@@ -119,6 +119,17 @@ def summarise(rel: pd.DataFrame) -> pd.DataFrame:
     }).sort_values("brier")
 
 
+def leave_one_season_out(rel: pd.DataFrame) -> pd.DataFrame:
+    """For each season: pick the best grid model on the other seasons, score it on this one."""
+    grid = rel[rel.model.str.startswith("hl")]
+    out = []
+    for season in sorted(grid.season.unique()):
+        best = summarise(grid[grid.season != season]).index[0]
+        d = grid[(grid.season == season) & (grid.model == best)]
+        out.append({"season": season, "model": best, "brier": brier(d.p.to_numpy(), d.y.to_numpy())})
+    return pd.DataFrame(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-config", action="store_true")

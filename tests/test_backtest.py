@@ -30,3 +30,17 @@ def test_checkpoint_dates_split_after_n_matches():
     season = pd.DataFrame({"date": dates})
     cps = checkpoint_dates(season, matchweeks=[1, 2])
     assert cps == [pd.Timestamp("2024-08-11"), pd.Timestamp("2024-08-18")]
+
+
+def test_leave_one_season_out_picks_settings_without_the_held_out_season():
+    from relegation.backtest import leave_one_season_out
+    m1, m2 = "hl1_r1.0_p1.0_s0.1_d0.1", "hl2_r1.0_p1.0_s0.1_d0.1"
+    rows = []
+    # Brier per season (y=1): m1 -> s1 0.01, s2 0.64, s3 0.01 ; m2 -> s1 0.81, s2 0.04, s3 0.25
+    for season, p1, p2 in [("s1", 0.9, 0.1), ("s2", 0.2, 0.8), ("s3", 0.9, 0.5)]:
+        rows += [dict(season=season, mw=5, model=m1, team="A", p=p1, y=1),
+                 dict(season=season, mw=5, model=m2, team="A", p=p2, y=1)]
+    out = leave_one_season_out(pd.DataFrame(rows)).set_index("season")
+    assert out.loc["s1", "model"] == m2  # trained on s2+s3: m1 0.65, m2 0.29
+    assert out.loc["s2", "model"] == m1  # trained on s1+s3: m1 0.02, m2 1.06
+    assert out.loc["s1", "brier"] == pytest.approx(0.81)
