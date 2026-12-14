@@ -41,3 +41,10 @@ def test_season_state_uses_given_fixtures_for_current_season():
     table, remaining = season_state(HIST, "2425", asof=pd.Timestamp("2024-12-01"), fixtures=fixtures)
     assert remaining == fixtures
     assert table["IPS"]["pts"] == 0
+
+
+def test_promoted_prior_scale_zero_treats_new_teams_like_others():
+    from relegation.forecast import new_team_priors
+    priors = new_team_priors({"IPS", "ARS"}, prior=(-0.3, -0.2), scale=0.0)
+    assert priors == {"IPS": (0.0, 0.0), "ARS": (0.0, 0.0)}
+    assert new_team_priors({"IPS"}, prior=(-0.3, -0.2), scale=0.5) == {"IPS": (-0.15, -0.1)}

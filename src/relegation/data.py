@@ -8,7 +8,8 @@ from relegation.paths import CONFIG
 from relegation.sources import footballdata, fpl
 
 CURRENT = footballdata.CURRENT_SEASON
-ALL_SEASONS = ["1920", "2021", "2122", "2223", "2324", "2425", "2526", "2627"]
+# 2000-01 onwards: the window needs 3 seasons, and the promoted-team prior uses all of them.
+ALL_SEASONS = [f"{y:02d}{y + 1:02d}" for y in range(0, 27)]
 
 
 def deductions(season: str, asof: pd.Timestamp | None = None) -> dict[str, int]:
@@ -45,7 +46,7 @@ def merge_current(fd: pd.DataFrame, fixtures: pd.DataFrame, season: str):
 
 
 def load_all():
-    """All PL matches since 2019-20, plus the remaining 2026-27 fixtures."""
+    """All PL matches since 2000-01, plus the remaining 2026-27 fixtures."""
     fd = footballdata.load_seasons(ALL_SEASONS)
     played_now, remaining = merge_current(fd, fpl.load(), CURRENT)
     history = pd.concat([fd[fd.season != CURRENT], played_now], ignore_index=True)

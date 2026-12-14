@@ -73,14 +73,26 @@ def season_state(history, season, asof, fixtures=None):
     return table, list(fixtures)
 
 
-def forecast(history, season, asof, params=None, fixtures=None, n_sims=None, seed=None) -> SimResult:
-    p = params or load_params()
+def new_team_priors(teams, prior: tuple[float, float], scale: float) -> dict[str, tuple[float, float]]:
+    """Prior ratings for promoted teams: the promoted-team average times scale."""
+    return {t: (prior[0] * scale, prior[1] * scale) for t in teams}
+
+
+def prepare(history, season, asof, params, fixtures=None):
+    """Return (table, remaining fixtures, fitted ratings) as of `asof`."""
     table, remaining = season_state(history, season, asof, fixtures)
-    window = history[history.season.isin(previous_seasons(season, p["window_seasons"]) + [season])]
+    window = history[history.season.isin(previous_seasons(season, params["window_seasons"]) + [season])]
     prior = promoted_prior(history, season)
     new_teams = set(table) - season_teams(history, previous_seasons(season, 1)[0])
-    priors = {t: prior for t in new_teams}
-    ratings = fit_ratings(window, asof=asof, teams=list(table), half_life_days=p["half_life_days"],
-                          ridge=p["ridge"], xg_weight=p["xg_weight"], priors=priors)
+    ratings = fit_ratings(window, asof=asof, teams=list(table), half_life_days=params["half_life_days"],
+                          ridge=params["ridge"], xg_weight=params["xg_weight"],
+                          priors=new_team_priors(new_teams, prior, params["promoted_prior_scale"]))
+    return table, remaining, ratings
+
+
+def forecast(history, season, asof, params=None, fixtures=None, n_sims=None, seed=None) -> SimResult:
+    p = params or load_params()
+    table, remaining, ratings = prepare(history, season, asof, p, fixtures)
     return simulate_season(table, remaining, ratings, sigma=p["sigma"],
-                           n_sims=n_sims or p["n_sims"], seed=p["seed"] if seed is None else seed)
+                           n_sims=n_sims or p["n_sims"], seed=p["seed"] if seed is None else seed,
+                           draw_inflation=p["draw_inflation"])

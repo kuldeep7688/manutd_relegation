@@ -1,32 +1,183 @@
 {
-  "ARS": ["Arsenal"],
-  "AVL": ["Aston Villa", "Villa"],
-  "BOU": ["Bournemouth", "AFC Bournemouth"],
-  "BRE": ["Brentford"],
-  "BHA": ["Brighton", "Brighton & Hove Albion", "Brighton and Hove Albion"],
-  "BUR": ["Burnley"],
-  "CHE": ["Chelsea"],
-  "COV": ["Coventry", "Coventry City"],
-  "CRY": ["Crystal Palace", "Palace"],
-  "EVE": ["Everton"],
-  "FUL": ["Fulham"],
-  "HUL": ["Hull", "Hull City"],
-  "IPS": ["Ipswich", "Ipswich Town"],
-  "LEE": ["Leeds", "Leeds United"],
-  "LEI": ["Leicester", "Leicester City"],
-  "LIV": ["Liverpool"],
-  "LUT": ["Luton", "Luton Town"],
-  "MCI": ["Man City", "Manchester City"],
-  "MUN": ["Man United", "Man Utd", "Manchester United"],
-  "NEW": ["Newcastle", "Newcastle United"],
-  "NOR": ["Norwich", "Norwich City"],
-  "NFO": ["Nott'm Forest", "Nottingham Forest", "Forest"],
-  "SHU": ["Sheffield United", "Sheffield Utd"],
-  "SOU": ["Southampton"],
-  "SUN": ["Sunderland"],
-  "TOT": ["Tottenham", "Spurs", "Tottenham Hotspur"],
-  "WAT": ["Watford"],
-  "WBA": ["West Brom", "West Bromwich Albion"],
-  "WHU": ["West Ham", "West Ham United"],
-  "WOL": ["Wolves", "Wolverhampton Wanderers"]
+  "ARS": [
+    "Arsenal"
+  ],
+  "AVL": [
+    "Aston Villa",
+    "Villa"
+  ],
+  "BHA": [
+    "Brighton",
+    "Brighton & Hove Albion",
+    "Brighton and Hove Albion"
+  ],
+  "BIR": [
+    "Birmingham",
+    "Birmingham City"
+  ],
+  "BLB": [
+    "Blackburn",
+    "Blackburn Rovers"
+  ],
+  "BLP": [
+    "Blackpool"
+  ],
+  "BOL": [
+    "Bolton",
+    "Bolton Wanderers"
+  ],
+  "BOU": [
+    "Bournemouth",
+    "AFC Bournemouth"
+  ],
+  "BRD": [
+    "Bradford",
+    "Bradford City"
+  ],
+  "BRE": [
+    "Brentford"
+  ],
+  "BUR": [
+    "Burnley"
+  ],
+  "CAR": [
+    "Cardiff",
+    "Cardiff City"
+  ],
+  "CHA": [
+    "Charlton",
+    "Charlton Athletic"
+  ],
+  "CHE": [
+    "Chelsea"
+  ],
+  "COV": [
+    "Coventry",
+    "Coventry City"
+  ],
+  "CRY": [
+    "Crystal Palace",
+    "Palace"
+  ],
+  "DER": [
+    "Derby",
+    "Derby County"
+  ],
+  "EVE": [
+    "Everton"
+  ],
+  "FUL": [
+    "Fulham"
+  ],
+  "HUD": [
+    "Huddersfield",
+    "Huddersfield Town"
+  ],
+  "HUL": [
+    "Hull",
+    "Hull City"
+  ],
+  "IPS": [
+    "Ipswich",
+    "Ipswich Town"
+  ],
+  "LEE": [
+    "Leeds",
+    "Leeds United"
+  ],
+  "LEI": [
+    "Leicester",
+    "Leicester City"
+  ],
+  "LIV": [
+    "Liverpool"
+  ],
+  "LUT": [
+    "Luton",
+    "Luton Town"
+  ],
+  "MCI": [
+    "Man City",
+    "Manchester City"
+  ],
+  "MID": [
+    "Middlesbrough"
+  ],
+  "MUN": [
+    "Man United",
+    "Man Utd",
+    "Manchester United"
+  ],
+  "NEW": [
+    "Newcastle",
+    "Newcastle United"
+  ],
+  "NFO": [
+    "Nott'm Forest",
+    "Nottingham Forest",
+    "Forest"
+  ],
+  "NOR": [
+    "Norwich",
+    "Norwich City"
+  ],
+  "POR": [
+    "Portsmouth"
+  ],
+  "QPR": [
+    "QPR",
+    "Queens Park Rangers"
+  ],
+  "RDG": [
+    "Reading"
+  ],
+  "SHU": [
+    "Sheffield United",
+    "Sheffield Utd"
+  ],
+  "SHW": [
+    "Sheffield Weds",
+    "Sheffield Wednesday"
+  ],
+  "SOU": [
+    "Southampton"
+  ],
+  "STK": [
+    "Stoke",
+    "Stoke City"
+  ],
+  "SUN": [
+    "Sunderland"
+  ],
+  "SWA": [
+    "Swansea",
+    "Swansea City"
+  ],
+  "TOT": [
+    "Tottenham",
+    "Spurs",
+    "Tottenham Hotspur"
+  ],
+  "WAT": [
+    "Watford"
+  ],
+  "WBA": [
+    "West Brom",
+    "West Bromwich Albion"
+  ],
+  "WHU": [
+    "West Ham",
+    "West Ham United"
+  ],
+  "WIG": [
+    "Wigan",
+    "Wigan Athletic"
+  ],
+  "WIM": [
+    "Wimbledon"
+  ],
+  "WOL": [
+    "Wolves",
+    "Wolverhampton Wanderers"
+  ]
 }

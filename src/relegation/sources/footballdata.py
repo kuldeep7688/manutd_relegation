@@ -11,16 +11,31 @@ URL = "https://www.football-data.co.uk/mmz4281/{season}/E0.csv"
 CURRENT_SEASON = "2627"
 
 
+# Best odds columns first: average closing, average pre-match, one bookmaker.
+ODDS_COLUMNS = [("AvgCH", "AvgCD", "AvgCA"), ("AvgH", "AvgD", "AvgA"), ("BbAvH", "BbAvD", "BbAvA"),
+                ("B365H", "B365D", "B365A")]
+
+
+def _probabilities(raw: pd.DataFrame) -> np.ndarray:
+    for cols in ODDS_COLUMNS:
+        if all(c in raw for c in cols):
+            inv = 1.0 / raw[list(cols)].astype(float).to_numpy()
+            return inv / inv.sum(axis=1, keepdims=True)  # remove the bookmaker margin
+    return np.full((len(raw), 3), np.nan)
+
+
 def parse(path: Path, season: str) -> pd.DataFrame:
-    raw = pd.read_csv(path, encoding="utf-8-sig", encoding_errors="replace")
+    with open(path, encoding="utf-8-sig", errors="replace") as fh:
+        n_cols = len(fh.readline().split(","))
+    # Some old files have rows with extra empty fields: cut them to the header width.
+    raw = pd.read_csv(path, encoding="utf-8-sig", encoding_errors="replace", engine="python",
+                      on_bad_lines=lambda fields: fields[:n_cols])
     raw = raw.dropna(subset=["HomeTeam", "AwayTeam", "FTHG", "FTAG"])
-    odds = raw[["AvgCH", "AvgCD", "AvgCA"]].astype(float).to_numpy()
-    inv = 1.0 / odds
-    probs = inv / inv.sum(axis=1, keepdims=True)  # remove the bookmaker margin
+    probs = _probabilities(raw)
     return pd.DataFrame(
         {
             "season": season,
-            "date": pd.to_datetime(raw["Date"], dayfirst=True),
+            "date": pd.to_datetime(raw["Date"], dayfirst=True, format="mixed"),
             "home": raw["HomeTeam"].map(team_id),
             "away": raw["AwayTeam"].map(team_id),
             "hg": raw["FTHG"].astype(int),

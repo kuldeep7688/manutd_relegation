@@ -73,3 +73,10 @@ def test_outcome_probs_sum_to_one_and_favour_stronger_side():
     assert ph > pa
     ph2, _, pa2 = outcome_probs(1.3, 1.3)
     assert ph2 == pytest.approx(pa2)
+
+
+def test_draw_inflation_raises_draw_chance_and_keeps_sum():
+    _, d0, _ = outcome_probs(1.4, 1.1)
+    ph, d1, pa = outcome_probs(1.4, 1.1, draw_inflation=0.2)
+    assert d1 > d0
+    assert ph + d1 + pa == pytest.approx(1.0)

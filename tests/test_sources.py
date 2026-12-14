@@ -43,3 +43,24 @@ def test_fpl_unscheduled_fixture_has_no_date():
     df = fpl.parse(raw["teams"], raw["fixtures"])
     assert pd.isna(df.set_index("fpl_id").loc[4, "kickoff"])
     assert not df.set_index("fpl_id").loc[4, "played"]
+
+
+def test_footballdata_old_season_uses_average_pre_match_odds_and_two_digit_years():
+    df = footballdata.parse(FIX / "E0_0809_sample.csv", season="0809")
+    r = df.iloc[0]
+    assert (r.home, r.away) == ("BOL", "STK")
+    assert r.date == pd.Timestamp("2008-08-16")
+    expected = (1 / 1.75) / (1 / 1.75 + 1 / 3.3 + 1 / 4.6)
+    assert r.p_home == pytest.approx(expected)
+
+
+def test_footballdata_without_odds_gives_nan_probabilities():
+    df = footballdata.parse(FIX / "E0_noodds_sample.csv", season="0203")
+    assert df.p_home.isna().all()
+    assert df.iloc[0].home == "BLB"
+
+
+def test_footballdata_keeps_rows_with_extra_trailing_fields():
+    df = footballdata.parse(FIX / "E0_extra_fields_sample.csv", season="0304")
+    assert len(df) == 2
+    assert df.iloc[1].home == "FUL"

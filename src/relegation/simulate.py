@@ -65,6 +65,26 @@ class SimResult:
         return out
 
 
+def _sample_scores(rng, lam_h, lam_a, draw_inflation):
+    """Sample scorelines; rejection sampling gives draws the extra weight.
+
+    Draws are always kept. Other scores are kept with probability
+    1 / (1 + draw_inflation) and sampled again if rejected.
+    """
+    hg = rng.poisson(lam_h)
+    ag = rng.poisson(lam_a)
+    if draw_inflation > 0:
+        keep = 1.0 / (1.0 + draw_inflation)
+        redo = (hg != ag) & (rng.random(hg.shape) > keep)
+        for _ in range(200):
+            if not redo.any():
+                break
+            hg[redo] = rng.poisson(lam_h[redo])
+            ag[redo] = rng.poisson(lam_a[redo])
+            redo[redo] = (hg[redo] != ag[redo]) & (rng.random(int(redo.sum())) > keep)
+    return hg.astype(np.int16), ag.astype(np.int16)
+
+
 def simulate_season(
     table: dict[str, dict[str, int]],
     fixtures: list[tuple[str, str]],
@@ -72,12 +92,15 @@ def simulate_season(
     sigma: float,
     n_sims: int,
     seed: int | None = None,
+    draw_inflation: float = 0.0,
 ) -> SimResult:
     """Simulate the remaining fixtures n_sims times.
 
     table: current pts (after deductions), gd and gf for every team.
     sigma: standard deviation of the noise added to each attack and defence
     rating in each simulation, so that the model is not too sure of the ratings.
+    draw_inflation: draw scorelines get weight (1 + draw_inflation), as in
+    match_model.score_matrix.
     """
     rng = np.random.default_rng(seed)
     teams = list(table)
@@ -93,8 +116,7 @@ def simulate_season(
     ai = np.array([idx[a] for _, a in fixtures], dtype=int)
     lam_h = np.exp(ratings.mu + ratings.home_adv + att_s[:, hi] - dfn_s[:, ai])
     lam_a = np.exp(ratings.mu + att_s[:, ai] - dfn_s[:, hi])
-    hg = rng.poisson(lam_h).astype(np.int16)
-    ag = rng.poisson(lam_a).astype(np.int16)
+    hg, ag = _sample_scores(rng, lam_h, lam_a, draw_inflation)
 
     # Incidence matrices: which team is home / away in each fixture.
     H = np.zeros((n_fix, n_teams))

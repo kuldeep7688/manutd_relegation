@@ -67,3 +67,14 @@ def test_next_match_what_if_orders_win_draw_loss():
     w = res.what_if("T03", fixture_index=next(i for i, f in enumerate(fixtures) if "T03" in f))
     assert w["win"]["p_relegated"] < w["draw"]["p_relegated"] < w["loss"]["p_relegated"]
     assert w["win"]["p"] + w["draw"]["p"] + w["loss"]["p"] == pytest.approx(1.0)
+
+
+def test_draw_inflation_in_simulation_matches_match_model():
+    from relegation.match_model import outcome_probs
+    teams = ["A", "B"]
+    r = Ratings(mu=0.25, home_adv=0.25, attack={"A": 0.0, "B": 0.0}, defence={"A": 0.0, "B": 0.0})
+    res = simulate_season(_base(teams), [("A", "B")], r, sigma=0.0, n_sims=200_000, seed=2,
+                          draw_inflation=0.25)
+    draws = (res.home_goals[:, 0] == res.away_goals[:, 0]).mean()
+    _, expected, _ = outcome_probs(*r.expected_goals("A", "B"), draw_inflation=0.25)
+    assert draws == pytest.approx(expected, abs=0.004)
