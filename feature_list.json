@@ -139,7 +139,7 @@
       "Save the chosen half_life, shrinkage, sigma and Dixon-Coles choice in config/model.json"
     ],
     "passes": true,
-    "verified": "24 seasons, 78 settings. Brier 0.0592 vs 0.0657 equal strength; out-of-sample 0.0609 (better in 18 of 24 seasons); calibration OK. Not met: beats baselines at every checkpoint (MW30 and MW35 slightly worse)"
+    "verified": "24 seasons, 76 settings. Brier 0.0592 vs 0.0657 equal strength; out-of-sample 0.0609 (better in 18 of 24 seasons); calibration OK. Not met: beats baselines at every checkpoint (MW30 and MW35 slightly worse)"
   },
   {
     "id": "F13",
