@@ -1,0 +1,7 @@
+{"teams": [{"id": 1, "name": "Arsenal"}, {"id": 16, "name": "Man Utd"}, {"id": 7, "name": "Coventry City"}],
+ "fixtures": [
+  {"id": 1, "event": 1, "kickoff_time": "2026-08-21T19:00:00Z", "team_h": 1, "team_a": 7, "team_h_score": 3, "team_a_score": 0, "finished": true, "finished_provisional": true, "started": true},
+  {"id": 2, "event": 15, "kickoff_time": "2026-12-13T16:30:00Z", "team_h": 7, "team_a": 16, "team_h_score": 1, "team_a_score": 2, "finished": false, "finished_provisional": true, "started": true},
+  {"id": 3, "event": 15, "kickoff_time": "2026-12-14T20:00:00Z", "team_h": 16, "team_a": 1, "team_h_score": 1, "team_a_score": 0, "finished": false, "finished_provisional": false, "started": true},
+  {"id": 4, "event": null, "kickoff_time": null, "team_h": 16, "team_a": 7, "team_h_score": null, "team_a_score": null, "finished": false, "finished_provisional": false, "started": false}
+ ]}
