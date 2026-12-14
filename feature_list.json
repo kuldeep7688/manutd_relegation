@@ -8,7 +8,8 @@
       "Install requirements.txt without errors",
       "Run pytest and see it collect and pass the test suite"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "57+ tests pass in .venv (Python 3.14)"
   },
   {
     "id": "F02",
@@ -19,7 +20,8 @@
       "Map every team name in the 2026-27 FPL, football-data.co.uk, Kalshi and Opta data",
       "Check that no name is unmapped and that there are exactly 20 team ids for 2026-27"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "all names 2000-01 to 2026-27 map; 20 ids in 2026-27"
   },
   {
     "id": "F03",
@@ -31,7 +33,8 @@
       "Check that matches with finished_provisional=true count as played",
       "Check that Man Utd's played results match the FPL website"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "380 fixtures; provisional results counted; table equals ESPN official table"
   },
   {
     "id": "F04",
@@ -43,7 +46,8 @@
       "Check that 2026-27 rows have HxG and AxG values",
       "Check that downloaded files go to data/raw/ and a second run uses the cache"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "27 seasons (2000-01 to 2026-27) load with 380 rows each; 2026-27 has xG; cache + fallback"
   },
   {
     "id": "F05",
@@ -54,7 +58,8 @@
       "Check that each played match appears once",
       "Check that a match in FPL but not yet in the CSV is included with goals only (no xG)"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "9 FPL-only results merged; 0 score mismatches between FPL and CSV"
   },
   {
     "id": "F06",
@@ -65,7 +70,8 @@
       "Run a test with a points deduction from config/points_deductions.json",
       "Check that the 2026-27 table today matches the official table"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "unit tests + final tables equal ESPN for 2019-20 to 2025-26 incl. 2023-24 deductions"
   },
   {
     "id": "F07",
@@ -77,7 +83,8 @@
       "Check that the strongest attack/defence ratings belong to teams that the table and xG also rank high",
       "Check that promoted teams without PL history start from the promoted-team prior"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "converges; rank correlation of net rating with points = 0.9; promoted prior tested"
   },
   {
     "id": "F08",
@@ -88,7 +95,8 @@
       "Check that win + draw + loss = 1 within 1e-6",
       "Check that the home team gets a higher chance than in the same fixture played away"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "probabilities sum to 1; home advantage 0.19"
   },
   {
     "id": "F09",
@@ -101,7 +109,8 @@
       "Check that a second run with the same seed gives the same numbers",
       "Check that a full run takes less than 60 seconds"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "sum of P(relegated) = 3.0; seeded; 20,000 sims in about 1 s"
   },
   {
     "id": "F10",
@@ -113,7 +122,8 @@
       "Check that P(relegated | k points) falls as k rises",
       "Check that the next-match what-if gives P(relegated | win) < P(relegated | draw) < P(relegated | loss)"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "what-if win 13.0% < draw 18.7% < loss 24.6% (untuned settings)"
   },
   {
     "id": "F12",
@@ -151,7 +161,8 @@
       "Check that each point uses only data before that date",
       "Check that the values move in the right direction after United wins and losses"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "46 points since 21 Aug; incremental (only new dates computed)"
   },
   {
     "id": "F15",
@@ -162,19 +173,19 @@
       "Fetch daily candlesticks since the market opened",
       "Check that days without a bid or ask fall back to the last trade, or are skipped"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "mid price with 10c max spread, else last trade; daily history since July"
   },
   {
     "id": "F16",
     "category": "history",
-    "description": "Opta scraper reads Man Utd's 18th-20th chances; manual history file holds dated points with sources",
+    "description": "Opta: parser for a saved copy of the predictions page; dated manual history with sources (automatic fetching is off)",
     "steps": [
-      "Run the Playwright scraper and check it returns the sum of 18th, 19th and 20th for Man Utd",
-      "Run the parser test on a saved copy of the page",
-      "Check data/manual/opta_history.csv has a date, value and source URL for each row",
-      "Check that a failed scrape keeps the last value and marks it stale"
+      "Run the parser test on a saved copy of the page (MUN 18th+19th+20th = 38.35%)",
+      "Check data/manual/opta_history.csv has time, value, source URL and note for each row"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "6 dated values 23 Nov to 14 Dec, each with a source link"
   },
   {
     "id": "F17",
@@ -185,7 +196,8 @@
       "Check latest.json has the three numbers, timestamps, stale flags, next match and points target",
       "Check history.json has the three series and United's match results"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "latest.json and history.json written as strict JSON (no NaN)"
   },
   {
     "id": "F18",
@@ -198,7 +210,8 @@
       "Check the next-match and points-target sections show values",
       "Check the page works on a narrow mobile screen and has no console errors"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "checked in browser: desktop, 390px mobile, dark mode, tooltip, no console errors"
   },
   {
     "id": "F19",
@@ -209,7 +222,8 @@
       "Check that all JSON files update",
       "Block one source on purpose and check that the update still finishes with that source marked stale"
     ],
-    "passes": false
+    "passes": true,
+    "verified": "Kalshi blocked on purpose: update finished, Kalshi marked stale, history kept; downloads fall back to cache"
   },
   {
     "id": "F20",
@@ -219,6 +233,28 @@
       "Get user approval to create the repository and publish",
       "Add .github/workflows/update.yml",
       "Run the workflow by hand and check that it commits data and the Pages site updates"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F21",
+    "category": "site",
+    "description": "Tight-season panel: this season's points spread and draw rate against every season since 2000-01 after the same number of games",
+    "steps": [
+      "Unit test on hand-made seasons",
+      "Check 2026-27 values against the manual analysis (23 pts gap, std 5.82, 30% draws after 14 games)",
+      "Check the panel in the browser"
+    ],
+    "passes": true,
+    "verified": "4th smallest gap, 3rd smallest std, 5th most draws of 27 seasons"
+  },
+  {
+    "id": "F22",
+    "category": "automation",
+    "description": "Automatic Opta collection (needs a decision from the user about Opta's terms of use)",
+    "steps": [
+      "User decides whether automatic collection is acceptable",
+      "If yes: fetch the public page in a browser on each update and add a row to the history"
     ],
     "passes": false
   }

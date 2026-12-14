@@ -5,3 +5,4 @@ data/raw/
 .DS_Store
 reports/*.csv
 reports/*.log
+.playwright-mcp/

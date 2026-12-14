@@ -6,178 +6,204 @@
 <title>Will Man Utd be relegated? — 2026-27 tracker</title>
 <link rel="icon" href="data:,">
 <meta name="description" content="Manchester United's chance of relegation from the Premier League in 2026-27: our model, the Opta supercomputer and the Kalshi market, updated after every match.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <style>
   .viz-root {
     color-scheme: light;
-    --page: #f9f9f9;
+    --red: #da291c;          /* United red: hero band, our model */
+    --scoreboard: #000000;   /* the scoreboard strip and footer */
+    --gold: #fbe122;         /* scoreboard figures */
+    --page: #ffffff;
     --surface-1: #ffffff;
-    --text-primary: #191919;
-    --text-secondary: #666666;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5f5f5f;
     --grid: #e7e7e7;
     --axis: #c2c2c2;
-    --border: rgba(11, 11, 11, 0.10);
-    --series-1: #257de0; /* our model */
-    --series-2: #f47230; /* Opta */
+    --rule: #d9d9d9;
+    --series-1: #da291c; /* our model */
+    --series-2: #257de0; /* Opta */
     --series-3: #00b894; /* Kalshi */
     --good: #0aac23;
     --warning: #fbb315;
     --critical: #dc3c3d;
     --on-fill: #ffffff;
-    --on-warning: #0b0b0b;
-    --wash: rgba(37, 125, 224, 0.10);
+    --on-warning: #1a1a1a;
+    --chip-draw: #8a8a8a;
+    --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) .viz-root {
       color-scheme: dark;
-      --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
-      --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
-      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
-      --wash: rgba(51, 140, 237, 0.14);
+      --red: #c8201a; --page: #121212; --surface-1: #121212; --text-primary: #efefef; --text-secondary: #a3a3a3;
+      --grid: #2c2c2c; --axis: #4a4a4a; --rule: #333333;
+      --series-1: #e8392b; --series-2: #338ced; --series-3: #00a888; --chip-draw: #6a6a6a;
     }
   }
   :root[data-theme="dark"] .viz-root {
     color-scheme: dark;
-    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
-    --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
-    --wash: rgba(51, 140, 237, 0.14);
+    --red: #c8201a; --page: #121212; --surface-1: #121212; --text-primary: #efefef; --text-secondary: #a3a3a3;
+    --grid: #2c2c2c; --axis: #4a4a4a; --rule: #333333;
+    --series-1: #e8392b; --series-2: #338ced; --series-3: #00a888; --chip-draw: #6a6a6a;
   }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body.viz-root {
-    background: var(--page); color: var(--text-primary);
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
-  header h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; font-weight: 650; }
-  .sub { color: var(--text-secondary); margin: 0; }
-  .card {
-    background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
-    padding: 20px; margin-top: 16px;
-  }
-  .card h2 { font-size: 17px; margin: 0 0 4px; font-weight: 650; }
-  .card .sub { font-size: 14px; }
+  body.viz-root { background: var(--page); color: var(--text-primary); font: 16px/1.55 var(--body); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-  /* headline */
-  .headline { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; align-items: stretch; }
-  .tile { padding: 4px 0; }
-  .tile + .tile { border-left: 1px solid var(--grid); padding-left: 16px; }
-  .tile-label { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 14px; }
-  .key { width: 14px; height: 3px; border-radius: 2px; flex: none; }
+  /* hero: the red band */
+  .hero-band { background: var(--red); color: #ffffff; padding: 28px 0 34px; }
+  .topline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; }
+  .topline p { margin: 0; opacity: 0.92; }
+  .theme-toggle { font: inherit; font-size: 14px; color: #ffffff; background: transparent;
+                  border: 1px solid rgba(255,255,255,0.55); border-radius: 4px; padding: 2px 10px; cursor: pointer; white-space: nowrap; flex: none; }
+  .hero-band h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6vw, 56px);
+                  line-height: 1; margin: 22px 0 10px; letter-spacing: -0.01em; }
+  .hero-figure { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .hero-number { font-family: var(--display); font-weight: 800; font-size: clamp(112px, 22vw, 200px);
+                 line-height: 0.82; letter-spacing: -0.03em; }
+  .hero-caption { max-width: 340px; padding-bottom: 10px; font-size: 17px; }
+  .delta { display: inline-block; margin-top: 6px; background: #ffffff; color: #b81d12; font-weight: 600;
+           border-radius: 3px; padding: 1px 7px; font-size: 15px; }
+
+  /* scoreboard strip */
+  .scoreboard { background: var(--scoreboard); color: #ffffff; }
+  .scoreboard .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .score { padding: 14px 16px 16px 0; }
+  .score + .score { border-left: 1px solid #333333; padding-left: 16px; }
+  .score-name { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #cfcfcf; }
+  .score-value { font-family: var(--display); font-weight: 600; font-size: 44px; line-height: 1.05; color: var(--gold);
+                 font-variant-numeric: tabular-nums; }
+  .score-meta { font-size: 13px; color: #b5b5b5; }
+  .score-meta a { color: #e6e6e6; }
+  .key { width: 16px; height: 3px; border-radius: 2px; flex: none; display: inline-block; }
   .key.dot { width: 10px; height: 10px; border-radius: 50%; }
-  .hero { font-size: 56px; font-weight: 650; line-height: 1.05; margin: 6px 0 2px; }
-  .value { font-size: 34px; font-weight: 600; line-height: 1.1; margin: 8px 0 2px; }
-  .meta { color: var(--text-secondary); font-size: 13px; }
-  .delta-up { color: var(--critical); font-weight: 600; }
-  .delta-down { color: var(--good); font-weight: 600; }
-  .stale { display: inline-block; font-size: 12px; padding: 0 6px; border-radius: 4px;
-           background: var(--warning); color: var(--on-warning); margin-left: 6px; }
-  .status-line { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--grid); }
+  .key.on-dark { box-shadow: 0 0 0 1px rgba(255,255,255,0.35); }
+  .stale { display: inline-block; font-size: 12px; padding: 0 6px; border-radius: 3px;
+           background: var(--warning); color: #1a1a1a; margin-left: 6px; }
+
+  /* sections */
+  section.block { padding: 34px 0 30px; border-bottom: 1px solid var(--rule); }
+  section.block:last-of-type { border-bottom: none; }
+  .block h2 { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1.05; margin: 0 0 6px; }
+  .lede { color: var(--text-secondary); margin: 0; max-width: 70ch; }
+  .meta { color: var(--text-secondary); font-size: 14px; }
 
   /* chart */
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 4px; font-size: 13px; color: var(--text-secondary); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 4px; font-size: 14px; color: var(--text-secondary); }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .chart { position: relative; }
   .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .chart text { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .chart text { fill: var(--text-secondary); font: 12px var(--body); font-variant-numeric: tabular-nums; }
   .tooltip {
     position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
-    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12); min-width: 170px; opacity: 0; transition: opacity .08s;
+    border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; font-size: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.14); min-width: 180px; opacity: 0; transition: opacity .08s;
   }
   .tooltip .t-date { color: var(--text-secondary); margin-bottom: 4px; }
   .tooltip .row { display: flex; align-items: center; gap: 8px; }
-  .tooltip .row b { min-width: 46px; font-variant-numeric: tabular-nums; }
+  .tooltip .row b { min-width: 48px; font-variant-numeric: tabular-nums; }
   .tooltip .row span.n { color: var(--text-secondary); }
   .tooltip .res { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--grid); }
 
   /* next match */
-  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; }
+  .fixture { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 4px 0 0; }
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 14px; }
   .segbar { display: flex; gap: 2px; height: 28px; margin: 8px 0 6px; }
   .segbar div { border-radius: 4px; display: flex; align-items: center; padding-left: 8px;
-                font-size: 13px; font-weight: 600; color: var(--on-fill); min-width: 0; white-space: nowrap; overflow: visible; }
-  .seg-legend { display: flex; gap: 14px; font-size: 13px; color: var(--text-secondary); }
+                font-size: 14px; font-weight: 600; color: var(--on-fill); min-width: 0; white-space: nowrap; }
+  .seg-legend { display: flex; gap: 14px; font-size: 14px; color: var(--text-secondary); flex-wrap: wrap; }
   .seg-legend span { display: inline-flex; gap: 6px; align-items: center; }
   .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-  .ifs { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 8px; align-items: baseline; }
-  .ifs b { font-size: 20px; font-weight: 600; }
+  .ifs { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 8px; align-items: baseline; }
+  .ifs b { font-family: var(--display); font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  details { margin-top: 12px; }
+  details { margin-top: 14px; }
   summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
-  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
   th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
-  th:first-child, td:first-child { text-align: left; }
-  th { color: var(--text-secondary); font-weight: 500; }
-  .method p { margin: 8px 0; }
-  .method { font-size: 14px; }
-  a { color: inherit; }
-  .theme-toggle { float: right; font: inherit; font-size: 13px; color: var(--text-secondary);
-                  background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
-  .error { color: var(--critical); }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  .method p { margin: 10px 0; max-width: 72ch; }
+  footer { background: var(--scoreboard); color: #bdbdbd; font-size: 14px; padding: 22px 0 30px; }
+  footer p { margin: 4px 0; }
+  .error { background: #ffffff; color: #b81d12; border-radius: 3px; padding: 0 6px; }
 
   @media (max-width: 640px) {
-    .headline { grid-template-columns: 1fr 1fr; }
-    .headline .tile:first-child { grid-column: 1 / -1; }
-    .tile + .tile { border-left: none; padding-left: 0; }
-    .headline .tile:last-child { border-left: 1px solid var(--grid); padding-left: 16px; }
-    .next-grid { grid-template-columns: 1fr; }
-    .hero { font-size: 48px; }
+    .scoreboard .wrap { grid-template-columns: 1fr 1fr; }
+    .score:last-child { grid-column: 1 / -1; border-left: none; padding-left: 0; border-top: 1px solid #333333; }
+    .next-grid { grid-template-columns: 1fr; gap: 18px; }
+    .hero-caption { padding-bottom: 0; }
   }
+  @media (prefers-reduced-motion: reduce) { .tooltip { transition: none; } }
 </style>
 </head>
 <body class="viz-root">
-<main>
-  <header>
-    <button class="theme-toggle" id="theme" type="button">Dark / light</button>
+<header class="hero-band">
+  <div class="wrap">
+    <div class="topline">
+      <p>Premier League 2026-27. <span id="updated">Loading the latest data…</span></p>
+      <button class="theme-toggle" id="theme" type="button">Dark / light</button>
+    </div>
     <h1>Will Manchester United be relegated?</h1>
-    <p class="sub">Premier League 2026-27 · <span id="updated">loading…</span></p>
-  </header>
-
-  <section class="card" aria-labelledby="h-now">
-    <h2 id="h-now" class="sr-only" style="position:absolute;left:-9999px">Chance of relegation now</h2>
-    <div class="headline">
-      <div class="tile">
-        <div class="tile-label"><span class="key" style="background:var(--series-1)"></span>Our model</div>
-        <div class="hero" id="model-p">–</div>
-        <div class="meta" id="model-meta"></div>
-      </div>
-      <div class="tile">
-        <div class="tile-label"><span class="key dot" style="background:var(--series-2)"></span>Opta supercomputer</div>
-        <div class="value" id="opta-p">–</div>
-        <div class="meta" id="opta-meta"></div>
-      </div>
-      <div class="tile">
-        <div class="tile-label"><span class="key" style="background:var(--series-3)"></span>Kalshi market</div>
-        <div class="value" id="kalshi-p">–</div>
-        <div class="meta" id="kalshi-meta"></div>
+    <div class="hero-figure">
+      <div class="hero-number" id="model-p" aria-describedby="model-caption">–</div>
+      <div class="hero-caption" id="model-caption">
+        <div>Our model's chance that United finish in the bottom three.</div>
+        <div id="model-meta"></div>
       </div>
     </div>
-    <p class="status-line" id="status-line"></p>
-  </section>
+  </div>
+</header>
+<div class="scoreboard" role="region" aria-label="Other forecasts and the league table">
+  <div class="wrap">
+    <div class="score">
+      <div class="score-name"><span class="key dot on-dark" style="background:var(--series-2)"></span>Opta supercomputer</div>
+      <div class="score-value" id="opta-p">–</div>
+      <div class="score-meta" id="opta-meta"></div>
+    </div>
+    <div class="score">
+      <div class="score-name"><span class="key on-dark" style="background:var(--series-3)"></span>Kalshi market</div>
+      <div class="score-value" id="kalshi-p">–</div>
+      <div class="score-meta" id="kalshi-meta"></div>
+    </div>
+    <div class="score">
+      <div class="score-name">League position</div>
+      <div class="score-value" id="pos-value">–</div>
+      <div class="score-meta" id="pos-meta"></div>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+  <p class="lede" id="status-line" style="margin-top:26px"></p>
 
-  <section class="card" aria-labelledby="h-season">
+  <section class="block" aria-labelledby="h-season">
     <h2 id="h-season">Chance of relegation through the season</h2>
-    <p class="sub">Our model after every match day · Kalshi daily price · Opta values published in the news</p>
+    <p class="lede">Our model after every match day, Kalshi's daily price, and Opta values published in the news.</p>
     <div class="legend" id="legend"></div>
     <div class="chart" id="season-chart"></div>
-    <p class="meta">Squares under the chart: United's results (green win, yellow draw, red loss). Hover or tap the chart for the values on each day.</p>
+    <p class="meta">Chips under the chart are United's results: W win, D draw, L loss. Hover or tap the chart to see the values on each day.</p>
     <details>
       <summary>Show the data as a table</summary>
       <table id="season-table"><thead><tr><th>Date</th><th>United result</th><th>Our model</th><th>Opta</th><th>Kalshi</th></tr></thead><tbody></tbody></table>
     </details>
   </section>
 
-  <section class="card" aria-labelledby="h-next">
+  <section class="block" aria-labelledby="h-next">
     <h2 id="h-next">Next match</h2>
-    <p class="sub" id="next-title"></p>
+    <p class="fixture" id="next-title"></p>
     <div class="next-grid">
       <div>
         <div class="meta">Our model's chance of each result</div>
         <div class="segbar" id="segbar" role="img"></div>
         <div class="seg-legend">
           <span><i class="swatch" style="background:var(--good)"></i>United win</span>
-          <span><i class="swatch" style="background:var(--warning)"></i>Draw</span>
+          <span><i class="swatch" style="background:var(--chip-draw)"></i>Draw</span>
           <span><i class="swatch" style="background:var(--critical)"></i>United lose</span>
         </div>
       </div>
@@ -188,27 +214,32 @@
     </div>
   </section>
 
-  <section class="card" aria-labelledby="h-points">
+  <section class="block" aria-labelledby="h-points">
     <h2 id="h-points">How many points are enough?</h2>
-    <p class="sub" id="points-sub">Chance of relegation for each final points total, from our simulations</p>
+    <p class="lede" id="points-sub">Chance of relegation for each final points total, from our simulations</p>
     <div class="chart" id="points-chart"></div>
   </section>
 
-  <section class="card" aria-labelledby="h-tight">
+  <section class="block" aria-labelledby="h-tight">
     <h2 id="h-tight">How tight is this season?</h2>
-    <p class="sub" id="tight-sub"></p>
+    <p class="lede" id="tight-sub"></p>
     <div class="chart" id="tight-chart"></div>
     <p class="meta" id="tight-note"></p>
   </section>
 
-  <section class="card method" aria-labelledby="h-method">
+  <section class="block method" aria-labelledby="h-method">
     <h2 id="h-method">How this works</h2>
     <p><b>Our model</b> gives every team an attack and a defence rating, in the style of FiveThirtyEight's soccer model. The ratings come from Premier League results since 2023-24: recent matches count more, and this season's matches use a mix of goals and expected goals (xG). A Poisson model turns two ratings into scoreline chances. We then play the rest of the season <span id="n-sims">20,000</span> times and count how often United finish 18th, 19th or 20th. The model does not use betting odds, so it stays independent of the market.</p>
     <p>We tested the same method on every Premier League season since 2002-03 before we trusted it. The test report is in the project repository.</p>
     <p><b>Opta</b> values come from Opta Analyst's <a id="opta-link" href="https://theanalyst.com/competition/premier-league/predictions">predictions page</a> and from news articles that quote it; each value in the table links to its source. <b>Kalshi</b> is the price of the <a id="kalshi-link" href="https://kalshi.com">"Manchester United relegated" market</a>: 18¢ means the traders put the chance at about 18%.</p>
-    <p class="meta">Not betting advice. Data: Fantasy Premier League API, football-data.co.uk, Kalshi, Opta Analyst.</p>
   </section>
 </main>
+<footer>
+  <div class="wrap">
+    <p>An independent fan project. Not affiliated with or endorsed by Manchester United, the Premier League, Opta or Kalshi.</p>
+    <p>Not betting advice. Data: Fantasy Premier League API, football-data.co.uk, Kalshi, Opta Analyst.</p>
+  </div>
+</footer>
 
 <script>
 "use strict";
@@ -285,10 +316,10 @@ function renderHeadline() {
   if (lastIdx > 0) {
     const before = pts[lastIdx - 1].p, now = L.model.p_relegated, d = now - before;
     const span = document.createElement("span");
-    span.className = d > 0 ? "delta-up" : "delta-down";
-    span.textContent = (d > 0 ? "▲ +" : "▼ ") + (100 * d).toFixed(1) + " pts";
+    span.className = "delta";
+    span.textContent = (d > 0 ? "Up " : "Down ") + Math.abs(100 * d).toFixed(1) + " points";
     const r = resultText(pts[lastIdx].result);
-    $("model-meta").replaceChildren(span, document.createTextNode(" after United " + r.charAt(0).toLowerCase() + r.slice(1)));
+    $("model-meta").replaceChildren(span, document.createTextNode(" after United " + r.charAt(0).toLowerCase() + r.slice(1) + "."));
   }
   $("opta-p").textContent = pct(L.opta.p);
   const oa = document.createElement("a");
@@ -296,11 +327,13 @@ function renderHeadline() {
   $("opta-meta").replaceChildren(oa);
   $("kalshi-p").textContent = pct(L.kalshi.p);
   const km = [];
-  if (L.kalshi.bid != null) km.push(document.createTextNode(`bid ${Math.round(100 * L.kalshi.bid)}¢ · ask ${Math.round(100 * L.kalshi.ask)}¢`));
+  if (L.kalshi.bid != null) km.push(document.createTextNode(`bid ${Math.round(100 * L.kalshi.bid)}¢, ask ${Math.round(100 * L.kalshi.ask)}¢`));
   if (L.kalshi.stale) { const s = document.createElement("span"); s.className = "stale"; s.textContent = "stale"; km.push(s); }
   $("kalshi-meta").replaceChildren(...km);
   const T = L.table;
   const gap = T.gap_to_17th;
+  $("pos-value").textContent = ordinal(T.position);
+  $("pos-meta").textContent = `${T.points} pts from ${T.played} games` + (gap > 0 ? `, ${gap} from safety` : "");
   $("status-line").textContent = `United are ${ordinal(T.position)} with ${T.points} points from ${T.played} games` +
     (gap > 0 ? `, ${gap} point${gap === 1 ? "" : "s"} below 17th place.` : gap === 0 ? `, level on points with 17th place.` : `, ${-gap} points above 18th place.`) +
     ` Our model expects about ${Math.round(L.model.expected_points)} points at the end of the season (80% range ${L.model.points_p10_p90[0]}–${L.model.points_p10_p90[1]}).`;
@@ -356,12 +389,14 @@ function renderSeasonChart() {
   // United results strip under the axis
   const stripY = H - m.b + 30;
   text(svg, m.l - 6, stripY + 4, "Utd", {"text-anchor": "end"});
-  const col = {W: "--good", D: "--warning", L: "--critical"};
+  const col = {W: "--good", D: "--chip-draw", L: "--text-primary"};
+  const sz = W < 560 ? 8 : 14;
   for (const pt of S.model) {
     if (!pt.result) continue;
     const cx = x(new Date(+pt.t - 86400000)); // the match was the day before this point
-    const sz = W < 560 ? 7 : 10;
     el("rect", {x: cx - sz / 2, y: stripY - sz / 2, width: sz, height: sz, rx: 2, fill: css(col[pt.result.letter])}, svg);
+    if (sz >= 12) el("text", {x: cx, y: stripY + 3.5, "text-anchor": "middle",
+      style: "fill:var(--page);font-size:10px;font-weight:600"}, svg).textContent = pt.result.letter;
   }
 
   // hover layer: crosshair + one tooltip listing every series
@@ -430,9 +465,9 @@ function renderSeasonChart() {
 function renderNext() {
   const n = DATA.latest.model.next_match;
   const when = n.kickoff ? fmtDateTime(new Date(n.kickoff)) : "date to be confirmed";
-  $("next-title").textContent = `${n.venue === "H" ? "Man Utd v " + (TEAM_NAMES[n.opponent] || n.opponent) : (TEAM_NAMES[n.opponent] || n.opponent) + " v Man Utd"} · ${when}`;
+  $("next-title").textContent = `${n.venue === "H" ? "Man Utd v " + (TEAM_NAMES[n.opponent] || n.opponent) : (TEAM_NAMES[n.opponent] || n.opponent) + " v Man Utd"}, ${when}`;
   const bar = $("segbar"); bar.replaceChildren();
-  const parts = [["United win", n.p_win, "--good", "--on-fill"], ["Draw", n.p_draw, "--warning", "--on-warning"], ["United lose", n.p_loss, "--critical", "--on-fill"]];
+  const parts = [["United win", n.p_win, "--good", "--on-fill"], ["Draw", n.p_draw, "--chip-draw", "--on-fill"], ["United lose", n.p_loss, "--critical", "--on-fill"]];
   bar.setAttribute("aria-label", parts.map(([nm, p]) => `${nm} ${pct(p, 0)}`).join(", "));
   for (const [nm, p, bg, fg] of parts) {
     if (p <= 0) continue;
