@@ -1,0 +1,236 @@
+[
+  {
+    "id": "F01",
+    "category": "setup",
+    "description": "Project environment with all dependencies installs and runs tests",
+    "steps": [
+      "Create .venv with python3 -m venv .venv",
+      "Install requirements.txt without errors",
+      "Run pytest and see it collect and pass the test suite"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F02",
+    "category": "data",
+    "description": "Team-name mapping gives one id for each team across FPL, football-data.co.uk, Kalshi and Opta",
+    "steps": [
+      "Load config/team_names.json",
+      "Map every team name in the 2026-27 FPL, football-data.co.uk, Kalshi and Opta data",
+      "Check that no name is unmapped and that there are exactly 20 team ids for 2026-27"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F03",
+    "category": "data",
+    "description": "FPL source returns all 380 fixtures with results, including provisional results",
+    "steps": [
+      "Run the FPL fetcher",
+      "Check that it returns 380 fixtures with team ids, kickoff time, and score when played",
+      "Check that matches with finished_provisional=true count as played",
+      "Check that Man Utd's played results match the FPL website"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F04",
+    "category": "data",
+    "description": "football-data.co.uk source loads seasons 2019-20 to 2026-27 with goals, xG where present, and closing odds",
+    "steps": [
+      "Run the football-data.co.uk fetcher for seasons 1920 to 2627",
+      "Check 380 matches for each finished season",
+      "Check that 2026-27 rows have HxG and AxG values",
+      "Check that downloaded files go to data/raw/ and a second run uses the cache"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F05",
+    "category": "data",
+    "description": "Combined match list merges FPL and football-data.co.uk without duplicates",
+    "steps": [
+      "Build the combined 2026-27 match list",
+      "Check that each played match appears once",
+      "Check that a match in FPL but not yet in the CSV is included with goals only (no xG)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F06",
+    "category": "model",
+    "description": "League table applies points, goal difference, goals scored and points deductions correctly",
+    "steps": [
+      "Run unit tests with hand-made results that need each tiebreak",
+      "Run a test with a points deduction from config/points_deductions.json",
+      "Check that the 2026-27 table today matches the official table"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F07",
+    "category": "model",
+    "description": "Ratings fit gives attack and defence ratings with time decay, adjusted goals and shrinkage",
+    "steps": [
+      "Fit ratings on data up to today",
+      "Check that the optimiser converges",
+      "Check that the strongest attack/defence ratings belong to teams that the table and xG also rank high",
+      "Check that promoted teams without PL history start from the promoted-team prior"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F08",
+    "category": "model",
+    "description": "Match model gives win/draw/loss and scoreline probabilities that sum to 1",
+    "steps": [
+      "Compute probabilities for Man Utd's next fixture",
+      "Check that win + draw + loss = 1 within 1e-6",
+      "Check that the home team gets a higher chance than in the same fixture played away"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F09",
+    "category": "model",
+    "description": "Monte Carlo simulation gives position and relegation probabilities for all teams",
+    "steps": [
+      "Run 20,000 simulations with a fixed seed",
+      "Check that relegation probabilities over all 20 teams sum to 3.0",
+      "Check that position probabilities for each team sum to 1.0",
+      "Check that a second run with the same seed gives the same numbers",
+      "Check that a full run takes less than 60 seconds"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F10",
+    "category": "model",
+    "description": "Man Utd outputs: relegation chance, points distribution, points target and next-match what-if",
+    "steps": [
+      "Run one update",
+      "Check the output has p_football, position probabilities and the final-points distribution",
+      "Check that P(relegated | k points) falls as k rises",
+      "Check that the next-match what-if gives P(relegated | win) < P(relegated | draw) < P(relegated | loss)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F11",
+    "category": "model",
+    "description": "Man City sanction scenario gives p_with_city from the same simulations",
+    "steps": [
+      "Set p_city to 0 and check that p_with_city equals p_football",
+      "Set p_city to 1 and check that p_with_city equals P(United in bottom 2 of the other 19)",
+      "Check that the value of p_city and its source show in the output"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F12",
+    "category": "validation",
+    "description": "Backtest on 2022-23 to 2025-26 scores the model against baselines and picks the settings",
+    "steps": [
+      "Run the backtest at matchweeks 5, 10, 15, 20, 25, 30, 35 for each season",
+      "Check that each checkpoint uses only data known at that time",
+      "Write Brier score, log loss and calibration to reports/backtest.md",
+      "Check that the model beats the equal-strength and current-form baselines at every checkpoint",
+      "Check that no calibration bucket with 10+ cases is off by more than 10 points",
+      "Compare match log loss with bookmaker closing odds",
+      "Save the chosen half_life, shrinkage, sigma and Dixon-Coles choice in config/model.json"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F13",
+    "category": "validation",
+    "description": "Today's Man Utd number is computed and explained next to Opta and Kalshi",
+    "steps": [
+      "Run one update with the tuned settings",
+      "Write today's p_football and p_with_city with Opta and Kalshi values to reports/backtest.md",
+      "If our number is outside the range from Kalshi to Opta, write down the reason"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F14",
+    "category": "history",
+    "description": "Backfill gives our model's Man Utd relegation chance after every 2026-27 match date",
+    "steps": [
+      "Run the backfill",
+      "Check one point for each match date since the season start",
+      "Check that each point uses only data before that date",
+      "Check that the values move in the right direction after United wins and losses"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F15",
+    "category": "history",
+    "description": "Kalshi source gives the current mid price and the daily history of KXEPLRELEGATION-27-MUN",
+    "steps": [
+      "Fetch the current market and compute mid = (bid + ask) / 2",
+      "Fetch daily candlesticks since the market opened",
+      "Check that days without a bid or ask fall back to the last trade, or are skipped"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F16",
+    "category": "history",
+    "description": "Opta scraper reads Man Utd's 18th-20th chances; manual history file holds dated points with sources",
+    "steps": [
+      "Run the Playwright scraper and check it returns the sum of 18th, 19th and 20th for Man Utd",
+      "Run the parser test on a saved copy of the page",
+      "Check data/manual/opta_history.csv has a date, value and source URL for each row",
+      "Check that a failed scrape keeps the last value and marks it stale"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F17",
+    "category": "site",
+    "description": "build_site_data writes latest.json and history.json for the page",
+    "steps": [
+      "Run build_site_data",
+      "Check latest.json has the three numbers, timestamps, stale flags, next match and points target",
+      "Check history.json has the three series and United's match results"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F18",
+    "category": "site",
+    "description": "Web page shows the headline, season chart, next match, points target, City note and sources",
+    "steps": [
+      "Serve site/ locally and open it in a browser",
+      "Check the three headline numbers match latest.json",
+      "Check the chart shows three lines and United's results as markers",
+      "Check the next-match and points-target sections show values",
+      "Check the page works on a narrow mobile screen and has no console errors"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F19",
+    "category": "automation",
+    "description": "One command runs a full update and survives a failed source",
+    "steps": [
+      "Run python -m relegation.update",
+      "Check that all JSON files update",
+      "Block one source on purpose and check that the update still finishes with that source marked stale"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F20",
+    "category": "automation",
+    "description": "GitHub Actions runs the update every 3 hours and publishes to GitHub Pages (needs user approval)",
+    "steps": [
+      "Get user approval to create the repository and publish",
+      "Add .github/workflows/update.yml",
+      "Run the workflow by hand and check that it commits data and the Pages site updates"
+    ],
+    "passes": false
+  }
+]
