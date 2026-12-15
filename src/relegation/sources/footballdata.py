@@ -7,7 +7,7 @@ import pandas as pd
 from relegation.sources.http import fetch
 from relegation.teams import team_id
 
-URL = "https://www.football-data.co.uk/mmz4281/{season}/E0.csv"
+URL = "https://football-data.co.uk/mmz4281/{season}/E0.csv"
 CURRENT_SEASON = "2627"
 
 
