@@ -6,3 +6,4 @@ data/raw/
 reports/*.csv
 reports/*.log
 .playwright-mcp/
+*.egg-info/

@@ -1,7 +1,0 @@
-pyproject.toml
-src/relegation/__init__.py
-src/relegation.egg-info/PKG-INFO
-src/relegation.egg-info/SOURCES.txt
-src/relegation.egg-info/dependency_links.txt
-src/relegation.egg-info/top_level.txt
-src/relegation/sources/__init__.py
