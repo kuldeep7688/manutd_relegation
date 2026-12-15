@@ -233,14 +233,14 @@
   <section class="block method" aria-labelledby="h-method">
     <h2 id="h-method">How this works</h2>
     <p><b>My model</b> gives every team an attack and a defence rating, in the style of FiveThirtyEight's soccer model. The ratings come from Premier League results since 2023-24: recent matches count more, and this season's matches use a mix of goals and expected goals (xG). A Poisson model turns two ratings into scoreline chances. I then play the rest of the season <span id="n-sims">20,000</span> times and count how often United finish 18th, 19th or 20th. The model does not use betting odds, so it stays independent of the market.</p>
-    <p>I tested the same method on every Premier League season since 2002-03 before I trusted it. The test report is in the project repository.</p>
+    <p>I tested the same method on every Premier League season since 2002-03 before I trusted it. The full method is in the <a href="https://github.com/kuldeep7688/manutd_relegation#readme" target="_blank" rel="noopener">README</a>, and the test results are in the <a href="https://github.com/kuldeep7688/manutd_relegation/blob/main/reports/backtest.md" target="_blank" rel="noopener">backtest report</a>.</p>
     <p><b>Opta</b> values come from Opta Analyst's <a id="opta-link" href="https://theanalyst.com/competition/premier-league/predictions">predictions page</a> and from news articles that quote it; each value in the table links to its source. <b>Kalshi</b> is the price of the <a id="kalshi-link" href="https://kalshi.com">"Manchester United relegated" market</a>: 18¢ means the traders put the chance at about 18%.</p>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <p class="byline">Made by Kuldeep Singh.</p>
-    <p class="share">If you like my work, please like and share the <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538680437762732033/" target="_blank" rel="noopener">LinkedIn post</a>.</p>
+    <p class="share">If you like my work, please like and share the <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538680437762732033/" target="_blank" rel="noopener">LinkedIn post</a>. The code and full method are on <a href="https://github.com/kuldeep7688/manutd_relegation" target="_blank" rel="noopener">GitHub</a>.</p>
     <p>An independent fan project. Not affiliated with or endorsed by Manchester United, the Premier League, Opta or Kalshi.</p>
     <p>Not betting advice. Data: Fantasy Premier League API, football-data.co.uk, Kalshi, Opta Analyst.</p>
   </div>
