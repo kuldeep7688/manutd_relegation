@@ -159,7 +159,7 @@ After you change `config/model.json`, run `python -m relegation.update --rebuild
 
 ## Updates
 
-The GitHub workflow in `.github/workflows/update.yml` runs the update twice a day, at 11:17 and 23:17 UTC. It gets new results, runs the model again, saves the JSON files and publishes the page. A result is on the page by the next run: evening matches the same night, afternoon matches by 23:17 UTC.
+The update runs once a day at 23:00 New York time (04:00 UK time), after every match of the day has finished. It gets new results, runs the model again, saves the JSON files and pushes them to GitHub. Vercel then publishes the new page.
 
 To add a new Opta value, add one row to `data/manual/opta_history.csv`: the time (UTC), the sum of United's 18th, 19th and 20th place chances as a fraction, the source URL and a short note.
 
