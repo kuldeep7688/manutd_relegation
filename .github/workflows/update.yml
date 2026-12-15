@@ -2,7 +2,7 @@ name: update
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours
+    - cron: "17 11,23 * * *"   # 11:17 and 23:17 UTC: after the lunchtime and the evening matches
   workflow_dispatch:
 
 permissions:
