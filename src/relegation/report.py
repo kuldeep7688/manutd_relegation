@@ -45,7 +45,7 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
     out += [f"Seasons tested: {_fmt_season(TEST_SEASONS[0])} to {_fmt_season(TEST_SEASONS[-1])} "
             f"({len(TEST_SEASONS)} seasons). Checkpoints: after matchweeks {', '.join(map(str, MATCHWEEKS))}. "
             "Each checkpoint uses only the matches and points deductions known at that date. "
-            "We score the relegation chance of all 20 teams against what really happened.", ""]
+            "I score the relegation chance of all 20 teams against what really happened.", ""]
     out += [f"Main grid: {', '.join(f'{k} {v}' for k, v in GRID.items())}, plus a second run around "
             f"the edges of the first. {len(grid_summary)} settings in total.", ""]
 
@@ -57,9 +57,9 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
     out += [_md(grid_summary.head(10).reset_index().rename(columns={"index": "model"})), ""]
 
     # 2. overall vs baselines
-    rows = [("Our model (chosen settings)", *_score(rel[rel.model == best]))]
+    rows = [("My model (chosen settings)", *_score(rel[rel.model == best]))]
     rows += [(name, *_score(rel[rel.model == key])) for key, name in BASELINES.items()]
-    out += ["## 2. Our model against simple baselines", ""]
+    out += ["## 2. My model against simple baselines", ""]
     out += ["- **Equal strength:** every team is equally good; only the table and the fixtures matter.",
             "- **This season only:** ratings from this season's results, no older data, no prior.", ""]
     out += [_md(pd.DataFrame(rows, columns=["model", "brier", "log_loss"])), ""]
@@ -75,7 +75,7 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
             "held-out season. This is the honest score: the settings never saw the season they are scored on.", ""]
     oos_b, eq_b = _score(held)[0], _score(eq)[0]
     out += [f"**Out-of-sample Brier: {oos_b:.4f}** against {eq_b:.4f} for equal strength "
-            f"({100 * (1 - oos_b / eq_b):.1f}% better). Our model is better in "
+            f"({100 * (1 - oos_b / eq_b):.1f}% better). My model is better in "
             f"{int((loso.brier < loso.equal_brier).sum())} of {len(loso)} seasons.", ""]
     show = loso.assign(season=loso.season.map(_fmt_season))[["season", "model", "brier", "equal_brier"]]
     out += [_md(show), ""]
@@ -103,7 +103,7 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
 
     # 6. tight seasons
     tight = rel[rel.season.isin(TIGHT_SEASONS)]
-    trows = [("Our model (chosen settings)", *_score(tight[tight.model == best]))]
+    trows = [("My model (chosen settings)", *_score(tight[tight.model == best]))]
     trows += [(name, *_score(tight[tight.model == key])) for key, name in BASELINES.items()]
     out += ["## 6. Tight seasons", ""]
     t = (latest or {}).get("tightness")
@@ -122,7 +122,7 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
     out += ["## 7. Match check against bookmaker odds", ""]
     out += [f"The next 10 matches after each checkpoint ({len(mm)} matches with odds). "
             "Log loss of the real result (lower is better):", ""]
-    out += [_md(pd.DataFrame([("Our model", float(-np.log(mm.ours).mean())),
+    out += [_md(pd.DataFrame([("My model", float(-np.log(mm.ours).mean())),
                               ("Bookmaker odds (margin removed)", float(-np.log(mm.market).mean()))],
                              columns=["source", "log_loss"])), ""]
     out += [f"Draws: the model predicts {mm.ours_draw.mean():.1%}; the real rate was {mm.is_draw.mean():.1%}.", ""]
@@ -141,7 +141,7 @@ def build(rel: pd.DataFrame, matches: pd.DataFrame, latest: dict | None) -> str:
         out += ["## 9. Today's number next to Opta and Kalshi", ""]
         m, k, o = latest["model"]["p_relegated"], latest["kalshi"]["p"], latest["opta"]["p"]
         out += [f"Updated {latest['updated'][:16].replace('T', ' ')} UTC. "
-                f"Our model **{m:.1%}**, Opta **{o:.1%}**, Kalshi **{k:.1%}**.", ""]
+                f"My model **{m:.1%}**, Opta **{o:.1%}**, Kalshi **{k:.1%}**.", ""]
     return "\n".join(out) + "\n"
 
 

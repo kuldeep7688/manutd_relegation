@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Will Man Utd be relegated? — 2026-27 tracker</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Manchester United's chance of relegation from the Premier League in 2026-27: our model, the Opta supercomputer and the Kalshi market, updated after every match.">
+<meta name="description" content="Manchester United's chance of relegation from the Premier League in 2026-27: my model, the Opta supercomputer and the Kalshi market, updated after every match.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <style>
   .viz-root {
     color-scheme: light;
-    --red: #da291c;          /* United red: hero band, our model */
+    --red: #da291c;          /* United red: hero band, my model */
     --scoreboard: #000000;   /* the scoreboard strip and footer */
     --gold: #fbe122;         /* scoreboard figures */
     --page: #ffffff;
@@ -22,7 +22,7 @@
     --grid: #e7e7e7;
     --axis: #c2c2c2;
     --rule: #d9d9d9;
-    --series-1: #da291c; /* our model */
+    --series-1: #da291c; /* my model */
     --series-2: #257de0; /* Opta */
     --series-3: #00b894; /* Kalshi */
     --good: #0aac23;
@@ -155,7 +155,7 @@
     <div class="hero-figure">
       <div class="hero-number" id="model-p" aria-describedby="model-caption">–</div>
       <div class="hero-caption" id="model-caption">
-        <div>Our model's chance that United finish in the bottom three.</div>
+        <div>My model's chance that United finish in the bottom three.</div>
         <div id="model-meta"></div>
       </div>
     </div>
@@ -185,13 +185,13 @@
 
   <section class="block" aria-labelledby="h-season">
     <h2 id="h-season">Chance of relegation through the season</h2>
-    <p class="lede">Our model after every match day, Kalshi's daily price, and Opta values published in the news.</p>
+    <p class="lede">My model after every match day, Kalshi's daily price, and Opta values published in the news.</p>
     <div class="legend" id="legend"></div>
     <div class="chart" id="season-chart"></div>
     <p class="meta">Chips under the chart are United's results: W win, D draw, L loss. Hover or tap the chart to see the values on each day.</p>
     <details>
       <summary>Show the data as a table</summary>
-      <table id="season-table"><thead><tr><th>Date</th><th>United result</th><th>Our model</th><th>Opta</th><th>Kalshi</th></tr></thead><tbody></tbody></table>
+      <table id="season-table"><thead><tr><th>Date</th><th>United result</th><th>My model</th><th>Opta</th><th>Kalshi</th></tr></thead><tbody></tbody></table>
     </details>
   </section>
 
@@ -200,7 +200,7 @@
     <p class="fixture" id="next-title"></p>
     <div class="next-grid">
       <div>
-        <div class="meta">Our model's chance of each result</div>
+        <div class="meta">My model's chance of each result</div>
         <div class="segbar" id="segbar" role="img"></div>
         <div class="seg-legend">
           <span><i class="swatch" style="background:var(--good)"></i>United win</span>
@@ -217,7 +217,7 @@
 
   <section class="block" aria-labelledby="h-points">
     <h2 id="h-points">How many points are enough?</h2>
-    <p class="lede" id="points-sub">Chance of relegation for each final points total, from our simulations</p>
+    <p class="lede" id="points-sub">Chance of relegation for each final points total, from my simulations</p>
     <div class="chart" id="points-chart"></div>
   </section>
 
@@ -230,8 +230,8 @@
 
   <section class="block method" aria-labelledby="h-method">
     <h2 id="h-method">How this works</h2>
-    <p><b>Our model</b> gives every team an attack and a defence rating, in the style of FiveThirtyEight's soccer model. The ratings come from Premier League results since 2023-24: recent matches count more, and this season's matches use a mix of goals and expected goals (xG). A Poisson model turns two ratings into scoreline chances. We then play the rest of the season <span id="n-sims">20,000</span> times and count how often United finish 18th, 19th or 20th. The model does not use betting odds, so it stays independent of the market.</p>
-    <p>We tested the same method on every Premier League season since 2002-03 before we trusted it. The test report is in the project repository.</p>
+    <p><b>My model</b> gives every team an attack and a defence rating, in the style of FiveThirtyEight's soccer model. The ratings come from Premier League results since 2023-24: recent matches count more, and this season's matches use a mix of goals and expected goals (xG). A Poisson model turns two ratings into scoreline chances. I then play the rest of the season <span id="n-sims">20,000</span> times and count how often United finish 18th, 19th or 20th. The model does not use betting odds, so it stays independent of the market.</p>
+    <p>I tested the same method on every Premier League season since 2002-03 before I trusted it. The test report is in the project repository.</p>
     <p><b>Opta</b> values come from Opta Analyst's <a id="opta-link" href="https://theanalyst.com/competition/premier-league/predictions">predictions page</a> and from news articles that quote it; each value in the table links to its source. <b>Kalshi</b> is the price of the <a id="kalshi-link" href="https://kalshi.com">"Manchester United relegated" market</a>: 18¢ means the traders put the chance at about 18%.</p>
   </section>
 </main>
@@ -338,7 +338,7 @@ function renderHeadline() {
   $("pos-meta").textContent = `${T.points} pts from ${T.played} games` + (gap > 0 ? `, ${gap} from safety` : "");
   $("status-line").textContent = `United are ${ordinal(T.position)} with ${T.points} points from ${T.played} games` +
     (gap > 0 ? `, ${gap} point${gap === 1 ? "" : "s"} below 17th place.` : gap === 0 ? `, level on points with 17th place.` : `, ${-gap} points above 18th place.`) +
-    ` Our model expects about ${Math.round(L.model.expected_points)} points at the end of the season (80% range ${L.model.points_p10_p90[0]}–${L.model.points_p10_p90[1]}).`;
+    ` My model expects about ${Math.round(L.model.expected_points)} points at the end of the season (80% range ${L.model.points_p10_p90[0]}–${L.model.points_p10_p90[1]}).`;
   $("n-sims").textContent = L.model.n_sims.toLocaleString("en-GB");
   $("kalshi-link").href = L.kalshi.url;
 }
@@ -426,7 +426,7 @@ function renderSeasonChart() {
       const n = document.createElement("span"); n.className = "n"; n.textContent = name + (extra || "");
       r2.append(k, b, n); tip.appendChild(r2);
     };
-    row("--series-1", mv, "Our model");
+    row("--series-1", mv, "My model");
     row("--series-2", ov, "Opta", ov ? ` (${fmtDate(ov.t)})` : "");
     row("--series-3", kv, "Kalshi");
     if (mv && mv.result && +mv.t === +ts) {
@@ -447,7 +447,7 @@ function renderSeasonChart() {
 
   // legend (3 series; Opta is drawn with dots)
   const lg = $("legend"); lg.replaceChildren();
-  for (const [color, name, dot] of [["--series-1", "Our model", false], ["--series-2", "Opta supercomputer", true], ["--series-3", "Kalshi market", false]]) {
+  for (const [color, name, dot] of [["--series-1", "My model", false], ["--series-2", "Opta supercomputer", true], ["--series-3", "Kalshi market", false]]) {
     const s = document.createElement("span"); const k = document.createElement("span");
     k.className = "key" + (dot ? " dot" : ""); k.style.background = css(color);
     s.append(k, document.createTextNode(name)); lg.appendChild(s);
@@ -526,7 +526,7 @@ function renderPoints() {
   // summary sentence: the totals where the chance crosses 50% and 10%
   const cross = (thr) => rows.find((r) => r.p_relegated < thr);
   const half = cross(0.5), safe = cross(0.1);
-  if (half && safe) $("points-sub").textContent = `With ${half.points} points United go down in fewer than half of our simulations; with ${safe.points}, in fewer than 1 in 10.`;
+  if (half && safe) $("points-sub").textContent = `With ${half.points} points United go down in fewer than half of my simulations; with ${safe.points}, in fewer than 1 in 10.`;
 }
 
 function renderTight() {
@@ -538,7 +538,7 @@ function renderTight() {
     `This season: ${cur.spread} points, ${ordinal(T.rank_spread)} smallest of ${T.n_seasons}.`;
   $("tight-note").textContent = `${Math.round(cur.draw_rate * 100)}% of games so far have been draws (${ordinal(T.rank_draws)} most of ${T.n_seasons} seasons). ` +
     `In a tight table more teams are in the relegation fight, so one result moves United's chance more. ` +
-    `Our model was tested on the tightest past seasons (2002-03, 2008-09, 2010-11) and still beat the simple baselines there.`;
+    `My model was tested on the tightest past seasons (2002-03, 2008-09, 2010-11) and still beat the simple baselines there.`;
   const rows = T.seasons, box = $("tight-chart"); box.replaceChildren();
   const W = Math.max(320, box.clientWidth), H = 180, m = {l: 32, r: 8, t: 10, b: 26};
   const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Column chart of the points gap between 1st and 20th in each season"}, box);

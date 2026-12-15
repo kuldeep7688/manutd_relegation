@@ -1,6 +1,6 @@
 # Backtest report
 
-Seasons tested: 2002-03 to 2025-26 (24 seasons). Checkpoints: after matchweeks 5, 10, 15, 20, 25, 30, 35. Each checkpoint uses only the matches and points deductions known at that date. We score the relegation chance of all 20 teams against what really happened.
+Seasons tested: 2002-03 to 2025-26 (24 seasons). Checkpoints: after matchweeks 5, 10, 15, 20, 25, 30, 35. Each checkpoint uses only the matches and points deductions known at that date. I score the relegation chance of all 20 teams against what really happened.
 
 Main grid: half_life_days [90, 180, 365], ridge [5.0, 10.0, 20.0], promoted_prior_scale [0.0, 0.5, 1.0], sigma [0.1, 0.15], draw_inflation [0.15], plus a second run around the edges of the first. 76 settings in total.
 
@@ -33,14 +33,14 @@ The 10 best settings, to show how flat the top of the grid is:
 | hl365_r40.0_p1.0_s0.05_d0.15 | 0.0594 | 0.1840 |
 | hl180_r10.0_p1.0_s0.15_d0.15 | 0.0594 | 0.1844 |
 
-## 2. Our model against simple baselines
+## 2. My model against simple baselines
 
 - **Equal strength:** every team is equally good; only the table and the fixtures matter.
 - **This season only:** ratings from this season's results, no older data, no prior.
 
 | model | brier | log_loss |
 |---|---|---|
-| Our model (chosen settings) | 0.0592 | 0.1830 |
+| My model (chosen settings) | 0.0592 | 0.1830 |
 | Equal strength | 0.0657 | 0.2082 |
 | This season only | 0.0705 | 0.2357 |
 
@@ -48,7 +48,7 @@ The 10 best settings, to show how flat the top of the grid is:
 
 For each season, the settings are picked on the *other* seasons only, then scored on the held-out season. This is the honest score: the settings never saw the season they are scored on.
 
-**Out-of-sample Brier: 0.0609** against 0.0657 for equal strength (7.4% better). Our model is better in 18 of 24 seasons.
+**Out-of-sample Brier: 0.0609** against 0.0657 for equal strength (7.4% better). My model is better in 18 of 24 seasons.
 
 | season | model | brier | equal_brier |
 |---|---|---|---|
@@ -108,13 +108,13 @@ No bucket with 10 or more cases is off by more than 10 points.
 
 ## 6. Tight seasons
 
-After 14 games, 2026-27 has a gap of 23 points between 1st and 20th: the 4th smallest of 27 seasons since 2000-01 (by the standard deviation of points it is 3rd). Seasons with a smaller gap: 2002-03, 2008-09, 2010-11.
+After 15 games, 2026-27 has a gap of 23 points between 1st and 20th: the 3rd smallest of 27 seasons since 2000-01 (by the standard deviation of points it is 5th). Seasons with a smaller gap: 2002-03, 2010-11.
 
 Scores on the tight test seasons (2002-03, 2008-09, 2010-11) only:
 
 | model | brier | log_loss |
 |---|---|---|
-| Our model (chosen settings) | 0.0751 | 0.2313 |
+| My model (chosen settings) | 0.0751 | 0.2313 |
 | Equal strength | 0.0793 | 0.2544 |
 | This season only | 0.0788 | 0.2794 |
 
@@ -124,7 +124,7 @@ The next 10 matches after each checkpoint (2118 matches with odds). Log loss of 
 
 | source | log_loss |
 |---|---|
-| Our model | 0.9900 |
+| My model | 0.9900 |
 | Bookmaker odds (margin removed) | 0.9648 |
 
 Draws: the model predicts 27.1%; the real rate was 22.9%.
@@ -137,5 +137,5 @@ Draws: the model predicts 27.1%; the real rate was 22.9%.
 
 ## 9. Today's number next to Opta and Kalshi
 
-Updated 2026-12-14 06:30 UTC. Our model **27.8%**, Opta **38.4%**, Kalshi **17.5%**.
+Updated 2026-12-15 18:34 UTC. My model **26.9%**, Opta **38.4%**, Kalshi **25.5%**.
 
