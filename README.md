@@ -1,5 +1,7 @@
 # Man Utd relegation tracker (2026-27)
 
+**Live page: https://manutdrelegation-site.vercel.app/**
+
 A web page that shows Manchester United's chance of relegation from the Premier League. It shows three numbers side by side:
 
 - **Our model:** team ratings and a Monte Carlo simulation of the rest of the season. This README explains how it works.
