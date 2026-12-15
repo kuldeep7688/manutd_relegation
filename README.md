@@ -4,7 +4,7 @@
 
 A web page that shows Manchester United's chance of relegation from the Premier League. It shows three numbers side by side:
 
-- **Our model:** team ratings and a Monte Carlo simulation of the rest of the season. This README explains how it works.
+- **My model:** team ratings and a Monte Carlo simulation of the rest of the season. This README explains how it works.
 - **Opta supercomputer:** values from Opta Analyst, kept in `data/manual/opta_history.csv` with a source link for each row.
 - **Kalshi:** the price of the prediction market `KXEPLRELEGATION-27-MUN`.
 
@@ -12,7 +12,7 @@ Made by Kuldeep Singh. An independent fan project, not affiliated with Mancheste
 
 The plan is in `docs/PLAN.md`. The full test results are in `reports/backtest.md`.
 
-## How we calculate the probability
+## How I calculate the probability
 
 The method has four steps. Each update runs all four again with the latest results.
 
@@ -36,7 +36,7 @@ away goals  λ_away = exp(μ     + attack[away] − defence[home])
 - `h` is home advantage (fitted: 0.19, so a home team scores about 21% more).
 - The `exp` keeps the expected goals positive and makes the ratings multiply: an attack rating of +0.1 means about 10% more goals.
 
-**Fitting the ratings.** We choose the ratings that best explain past results. Technically, this is a weighted Poisson regression: we minimise the Poisson negative log-likelihood of all past scores (with L-BFGS-B from scipy):
+**Fitting the ratings.** I choose the ratings that best explain past results. Technically, this is a weighted Poisson regression: I minimise the Poisson negative log-likelihood of all past scores (with L-BFGS-B from scipy):
 
 ```
 loss = Σ_matches  w · [ (λ_home − y_home · log λ_home) + (λ_away − y_away · log λ_away) ]
@@ -66,7 +66,7 @@ Goals in a match follow a Poisson distribution with the expected goals from step
 P(score 1-0) = Poisson(1 | 1.93) × Poisson(0 | 1.09)
 ```
 
-**Draw boost.** Two independent Poisson numbers give too few draws: in real football, both teams often play for a draw late in a match. We multiply the chance of every draw scoreline (0-0, 1-1, 2-2, …) by 1.15 and then rescale all scorelines so the total is 1 again. FiveThirtyEight used the same fix.
+**Draw boost.** Two independent Poisson numbers give too few draws: in real football, both teams often play for a draw late in a match. I multiply the chance of every draw scoreline (0-0, 1-1, 2-2, …) by 1.15 and then rescale all scorelines so the total is 1 again. FiveThirtyEight used the same fix.
 
 | Arsenal v Man Utd | Arsenal win | Draw | United win |
 |---|---|---|---|
@@ -77,7 +77,7 @@ P(score 1-0) = Poisson(1 | 1.93) × Poisson(0 | 1.09)
 
 The simulation starts from the real league table today: points (after any points deductions), goal difference and goals scored. Then, for each of the 20,000 simulations:
 
-1. **Add noise to the ratings.** Add a small random number (standard deviation 0.05) to every team's attack and defence. Our ratings are estimates, not facts. Without this noise, the model is too sure of itself.
+1. **Add noise to the ratings.** Add a small random number (standard deviation 0.05) to every team's attack and defence. The ratings are estimates, not facts. Without this noise, the model is too sure of itself.
 2. **Play every remaining match** (231 matches; 23 of them are United's). Draw each score at random from the Poisson model of step 2, including the draw boost.
 3. **Make the final table.** Add the points, goal difference and goals from the simulated matches. Sort by points, then goal difference, then goals scored, then at random.
 4. **Record** each team's final position and points.
@@ -92,37 +92,37 @@ P(United relegated) = (number of simulations where United finish 18th, 19th or 2
 
 The same simulations give the other numbers on the page:
 
-| Number on the page | How we get it from the simulations |
+| Number on the page | How I get it from the simulations |
 |---|---|
 | **Next match: win / draw / lose** | The share of simulations in which United win, draw or lose their next match. |
 | **Relegation chance if United win / draw / lose** | Keep only the simulations where United won the next match, then count relegations in that group. Repeat for draw and loss. |
 | **How many points are enough?** | Group the simulations by United's final points, and count relegations in each group. On 14 Dec: with 37 points United go down in 64% of simulations, with 39 in 33%, with 41 in 11%. |
 | **Expected points and 80% range** | The average of United's final points, and the 10th and 90th percentiles. |
-| **The line through the season** | For each day after a match day, we run the full model again with only the results known on that day (10,000 simulations). This shows what the model would have said on that day, not what it knows now. |
+| **The line through the season** | For each day after a match day, I run the full model again with only the results known on that day (10,000 simulations). This shows what the model would have said on that day, not what it knows now. |
 
-### Why our number differs from Opta and Kalshi
+### Why my number differs from Opta and Kalshi
 
 The three numbers answer the same question in different ways:
 
 - **Opta** uses its own team ratings, made from betting markets and Opta's player data. Its method is not public.
 - **Kalshi** is a market price: 18¢ means traders put the chance at about 18%. Traders can know things that no model sees, such as injuries or a new manager.
-- **Our model** uses only results and xG. It does not use betting odds, so it stays independent of the market.
+- **My model** uses only results and xG. It does not use betting odds, so it stays independent of the market.
 
-On 14 December, our model says 27.8%, Opta 38.4% and Kalshi 17.5%. A big part of the gap is the two promoted teams. Our model rates Ipswich and Coventry as very weak, so it gives them 86% and 75% chances of relegation. That leaves fewer bottom-three places for United.
+On 14 December, my model says 27.8%, Opta 38.4% and Kalshi 17.5%. A big part of the gap is the two promoted teams. My model rates Ipswich and Coventry as very weak, so it gives them 86% and 75% chances of relegation. That leaves fewer bottom-three places for United.
 
-## How we know the model works (backtest)
+## How I know the model works (backtest)
 
-We tested the same method on 24 past seasons (2002-03 to 2025-26). At matchweeks 5, 10, 15, 20, 25, 30 and 35 of each season, we ran the model with only the data known on that day. Then we compared each team's relegation chance with what really happened.
+I tested the same method on 24 past seasons (2002-03 to 2025-26). At matchweeks 5, 10, 15, 20, 25, 30 and 35 of each season, I ran the model with only the data known on that day. Then I compared each team's relegation chance with what really happened.
 
-**Score.** We use the Brier score: the average of `(predicted chance − actual outcome)²`, where the outcome is 1 if the team went down and 0 if not. Lower is better. We compare with two simple baselines:
+**Score.** I use the Brier score: the average of `(predicted chance − actual outcome)²`, where the outcome is 1 if the team went down and 0 if not. Lower is better. I compare it with two simple baselines:
 
 | Model | Brier score |
 |---|---|
-| Our model | 0.0592 |
+| My model | 0.0592 |
 | Equal strength (all teams equally good; only the table and fixtures matter) | 0.0657 |
 | This season only (ratings from this season's results, no older data) | 0.0705 |
 
-**Choosing the settings.** We tried 76 combinations of the time decay, ridge, promoted-team prior, rating noise and draw boost. The best one is in `config/model.json`. To check that we did not just tune the model to the past, we also ran a **leave-one-season-out** test: we chose the settings on 23 seasons and scored them on the season that was left out. The model then has a Brier score of 0.0609 and beats the equal-strength baseline in 18 of 24 seasons.
+**Choosing the settings.** I tried 76 combinations of the time decay, ridge, promoted-team prior, rating noise and draw boost. The best one is in `config/model.json`. To check that I did not just tune the model to the past, I also ran a **leave-one-season-out** test: I chose the settings on 23 seasons and scored them on the season that was left out. The model then has a Brier score of 0.0609 and beats the equal-strength baseline in 18 of 24 seasons.
 
 **Calibration.** When the model says about 20%, about 20% of those teams really went down. No group of predictions is off by more than 10 percentage points. The weakest group is 30–50%: those teams were given 39% on average, and 48% of them went down. So in that range the model is a little too kind.
 
