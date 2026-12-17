@@ -2,6 +2,7 @@
 
 Newest first. The nightly Claude task adds one line per run (see `docs/NIGHTLY.md`).
 
+- 2026-12-16: model 26.3%, Kalshi 23.5%, Opta 38.4% (new: no). United played: none (15 games played; next is Arsenal away on 2026-12-20). Notes: none. Opta search found only 39.4% (after Newcastle, older) and repeats of 38.35%, so no row added. Tests: 60 passed.
 
 - 2026-12-16: model 27.1%, Kalshi 23.5%, Opta 38.4% (new: no). United played: none (15 games played; next is Arsenal away on 2026-12-20). Notes: none. Searched Opta news: only repeats of 38.35% or rounded ~39% (one Analyst article says 39.1% without a clear matchweek), so no row added. Tests: 60 passed.
 - 2026-12-15: model 26.9%, Kalshi 25.5%, Opta 38.4% (new: no). United played: none today (15 games played, last was Crystal Palace 2-1 Man Utd; next is Arsenal away on 2026-12-20). Notes: earlier runs today were blocked by a football-data.co.uk 403; this run fetched fine. Not stale.
