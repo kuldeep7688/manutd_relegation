@@ -2,6 +2,7 @@
 
 Newest first. The nightly Claude task adds one line per run (see `docs/NIGHTLY.md`).
 
+- 2026-12-20: model 29.5%, Kalshi 22.0%, Opta 38.4% (new: no). United played: Arsenal away (16 games played, 11 pts, 20th; next is Nottingham Forest at home on 2026-12-27). Notes: model rose 3.3 points from 26.2%, consistent with the match; I could not confirm the match score from news (searches returned only older-season results). Opta search found no new labelled value, so no row added. Kalshi not stale. Tests: 60 passed.
 - 2026-12-19: model 26.2%, Kalshi 19.5%, Opta 38.4% (new: no). United played: none (15 games played; next is Arsenal away on 2026-12-20). Notes: none. Opta search found only repeats of 38.35% and older/unlabelled figures (39.3%, 39.4%, 40.7%, 41.3%), so no row added. Tests: 60 passed.
 - 2026-12-18: model 26.7%, Kalshi 20.5%, Opta 38.4% (new: no). United played: none (15 games played; next is Arsenal away on 2026-12-20). Notes: none. Opta search found only repeats of 38.35% and older figures, so no row added. Tests: 60 passed.
 - 2026-12-17: model 26.8%, Kalshi 20.0%, Opta 38.4% (new: no). United played: none (15 games played; next is Arsenal away on 2026-12-20). Notes: none. Opta search found only repeats of 38.35% and older figures (39.1% / 39.4% / 41.3%), so no row added. Tests: 60 passed.
