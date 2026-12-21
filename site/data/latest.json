@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-20T18:30:47.080384+00:00",
+ "updated": "2026-12-21T04:00:57.462959+00:00",
  "team": "MUN",
  "model": {
-  "p_relegated": 0.2948,
+  "p_relegated": 0.2896,
   "position_probs": [
    0.0,
    0.0,
-   0.0002,
-   0.0004,
-   0.0009,
-   0.0029,
-   0.005,
-   0.0082,
-   0.0139,
-   0.0215,
-   0.0347,
-   0.0514,
-   0.0683,
-   0.0926,
-   0.1171,
-   0.1381,
-   0.15,
+   0.0001,
+   0.0003,
+   0.0011,
+   0.0026,
+   0.0046,
+   0.0085,
+   0.0142,
+   0.0224,
+   0.0351,
+   0.0515,
+   0.0696,
+   0.0925,
+   0.1173,
    0.1406,
-   0.1031,
-   0.0512
+   0.1499,
+   0.1328,
+   0.104,
+   0.0528
   ],
-  "expected_points": 41.3,
+  "expected_points": 41.4,
   "points_p10_p90": [
    33,
    49
@@ -33,118 +33,118 @@
   "points_target": [
    {
     "points": 30,
-    "p_relegated": 0.9957,
-    "share": 0.0118
+    "p_relegated": 0.996,
+    "share": 0.0126
    },
    {
     "points": 31,
-    "p_relegated": 0.9908,
-    "share": 0.0163
+    "p_relegated": 0.988,
+    "share": 0.0167
    },
    {
     "points": 32,
-    "p_relegated": 0.9703,
-    "share": 0.0219
+    "p_relegated": 0.9435,
+    "share": 0.0204
    },
    {
     "points": 33,
-    "p_relegated": 0.9348,
-    "share": 0.0276
+    "p_relegated": 0.9415,
+    "share": 0.0282
    },
    {
     "points": 34,
-    "p_relegated": 0.9136,
-    "share": 0.0301
+    "p_relegated": 0.9057,
+    "share": 0.0323
    },
    {
     "points": 35,
-    "p_relegated": 0.8279,
-    "share": 0.0384
+    "p_relegated": 0.8252,
+    "share": 0.0401
    },
    {
     "points": 36,
-    "p_relegated": 0.7227,
-    "share": 0.0458
+    "p_relegated": 0.7158,
+    "share": 0.0435
    },
    {
     "points": 37,
-    "p_relegated": 0.6129,
-    "share": 0.0503
+    "p_relegated": 0.5998,
+    "share": 0.0511
    },
    {
     "points": 38,
-    "p_relegated": 0.4542,
-    "share": 0.0595
+    "p_relegated": 0.4738,
+    "share": 0.0553
    },
    {
     "points": 39,
-    "p_relegated": 0.3112,
-    "share": 0.0617
+    "p_relegated": 0.3091,
+    "share": 0.0599
    },
    {
     "points": 40,
-    "p_relegated": 0.1942,
-    "share": 0.0636
+    "p_relegated": 0.1767,
+    "share": 0.0625
    },
    {
     "points": 41,
-    "p_relegated": 0.1044,
-    "share": 0.0628
+    "p_relegated": 0.0866,
+    "share": 0.0624
    },
    {
     "points": 42,
-    "p_relegated": 0.0545,
-    "share": 0.0615
+    "p_relegated": 0.0513,
+    "share": 0.0634
    },
    {
     "points": 43,
-    "p_relegated": 0.0241,
-    "share": 0.0622
+    "p_relegated": 0.0186,
+    "share": 0.0617
    },
    {
     "points": 44,
-    "p_relegated": 0.0085,
-    "share": 0.0585
+    "p_relegated": 0.0095,
+    "share": 0.0578
    },
    {
     "points": 45,
-    "p_relegated": 0.0009,
-    "share": 0.0527
+    "p_relegated": 0.0,
+    "share": 0.0524
    },
    {
     "points": 46,
     "p_relegated": 0.0,
-    "share": 0.0488
+    "share": 0.0491
    },
    {
     "points": 47,
     "p_relegated": 0.0,
-    "share": 0.0394
+    "share": 0.0435
    },
    {
     "points": 48,
     "p_relegated": 0.0,
-    "share": 0.0341
+    "share": 0.0345
    },
    {
     "points": 49,
     "p_relegated": 0.0,
-    "share": 0.0285
+    "share": 0.0291
    },
    {
     "points": 50,
     "p_relegated": 0.0,
-    "share": 0.0255
+    "share": 0.025
    },
    {
     "points": 51,
     "p_relegated": 0.0,
-    "share": 0.0196
+    "share": 0.0197
    },
    {
     "points": 52,
     "p_relegated": 0.0,
-    "share": 0.014
+    "share": 0.0175
    },
    {
     "points": 53,
@@ -155,12 +155,12 @@
   "next_match": {
    "opponent": "NFO",
    "venue": "H",
-   "p_win": 0.4162,
-   "p_draw": 0.2686,
-   "p_loss": 0.3152,
-   "rel_if_win": 0.2174435367611725,
-   "rel_if_draw": 0.3229709605361132,
-   "rel_if_loss": 0.37293781725888325,
+   "p_win": 0.4236,
+   "p_draw": 0.26055,
+   "p_loss": 0.31585,
+   "rel_if_win": 0.21352691218130312,
+   "rel_if_draw": 0.3047399731337555,
+   "rel_if_loss": 0.3791356656640811,
    "kickoff": "2026-12-27T16:30:00+00:00"
   },
   "n_sims": 20000,
@@ -391,12 +391,12 @@
   ]
  },
  "kalshi": {
-  "p": 0.22,
-  "bid": 0.21,
-  "ask": 0.23,
-  "last": 0.21,
+  "p": 0.195,
+  "bid": 0.19,
+  "ask": 0.2,
+  "last": 0.19,
   "stale": false,
-  "fetched": "2026-12-20T18:30:47.080384+00:00",
+  "fetched": "2026-12-21T04:00:57.462959+00:00",
   "market": "KXEPLRELEGATION-27-MUN",
   "url": "https://kalshi.com/markets/kxeplrelegation/epl-relegation"
  },
