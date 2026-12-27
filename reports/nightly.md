@@ -1,6 +1,7 @@
 # Nightly update log
 
 Newest first. The nightly Claude task adds one line per run (see `docs/NIGHTLY.md`).
+- 2026-12-26: model 26.9%, Kalshi 19.5% (stale), Opta 38.4% (new: no). United played: none new (16 games, 11 pts, 20th; next is Nottingham Forest at home on 2026-12-27). Notes: model moved from 27.8% to 26.9%, simulation noise, no new match. Kalshi request returned HTTP 429, so the price is carried over and flagged stale. Opta search found no new dated, labelled value after 2026-12-14, so no row added. Tests: 60 passed.
 
 - 2026-12-25: model 27.8%, Kalshi 19.5%, Opta 38.4% (new: no). United played: none new (16 games played, 11 pts, 20th; next is Nottingham Forest at home on 2026-12-27). Notes: model moved from 27.6% to 27.8% with no new match, simulation noise. Opta search found no new dated, labelled value after 2026-12-14 (only undated SI/Legit/Analyst pieces repeating known figures), so no row added. Kalshi not stale, but the Kalshi candlestick request returned HTTP 429 (rate limit) during the update, and site/data/history.json did not change. Tests: 60 passed.
 - 2026-12-24: model 27.6%, Kalshi 19.0%, Opta 38.4% (new: no). United played: none new (16 games played, 11 pts, 20th; next is Nottingham Forest at home on 2026-12-27). Notes: model moved from 28.1% to 27.6% with no new match, so simulation noise. Opta search found no new dated, labelled value after 2026-12-14 (only undated SI/Legit pieces repeating known figures), so no row added. Kalshi not stale. Tests: 60 passed.
