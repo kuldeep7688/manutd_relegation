@@ -1,167 +1,162 @@
 {
- "updated": "2026-12-30T04:01:06.243372+00:00",
+ "updated": "2026-12-31T04:00:53.580728+00:00",
  "team": "MUN",
  "model": {
-  "p_relegated": 0.18055,
+  "p_relegated": 0.08275,
   "position_probs": [
    0.0,
-   0.0,
    0.0001,
-   0.0007,
-   0.0017,
-   0.0038,
-   0.0075,
-   0.0132,
-   0.0261,
-   0.0409,
-   0.053,
-   0.0757,
-   0.0969,
-   0.1188,
-   0.1311,
-   0.1313,
-   0.1186,
-   0.0973,
-   0.059,
-   0.0244
+   0.0003,
+   0.0009,
+   0.0027,
+   0.0068,
+   0.0112,
+   0.0176,
+   0.0367,
+   0.0533,
+   0.0755,
+   0.1014,
+   0.1251,
+   0.1368,
+   0.1383,
+   0.1236,
+   0.0868,
+   0.0539,
+   0.0226,
+   0.0063
   ],
-  "expected_points": 43.2,
+  "expected_points": 45.0,
   "points_p10_p90": [
-   35,
-   51
+   37,
+   53
   ],
   "points_target": [
    {
-    "points": 32,
-    "p_relegated": 0.9735,
-    "share": 0.0132
-   },
-   {
-    "points": 33,
-    "p_relegated": 0.9314,
-    "share": 0.0153
-   },
-   {
     "points": 34,
-    "p_relegated": 0.8966,
-    "share": 0.0222
+    "p_relegated": 0.7805,
+    "share": 0.0123
    },
    {
     "points": 35,
-    "p_relegated": 0.7889,
-    "share": 0.0279
+    "p_relegated": 0.6171,
+    "share": 0.0158
    },
    {
     "points": 36,
-    "p_relegated": 0.6764,
-    "share": 0.0324
+    "p_relegated": 0.5159,
+    "share": 0.0237
    },
    {
     "points": 37,
-    "p_relegated": 0.5398,
-    "share": 0.0396
+    "p_relegated": 0.36,
+    "share": 0.0275
    },
    {
     "points": 38,
-    "p_relegated": 0.3728,
-    "share": 0.0456
+    "p_relegated": 0.2416,
+    "share": 0.0343
    },
    {
     "points": 39,
-    "p_relegated": 0.248,
-    "share": 0.0512
+    "p_relegated": 0.1312,
+    "share": 0.0423
    },
    {
     "points": 40,
-    "p_relegated": 0.1478,
-    "share": 0.0551
+    "p_relegated": 0.0568,
+    "share": 0.0475
    },
    {
     "points": 41,
-    "p_relegated": 0.0713,
-    "share": 0.0631
+    "p_relegated": 0.0224,
+    "share": 0.0558
    },
    {
     "points": 42,
-    "p_relegated": 0.0264,
-    "share": 0.0626
+    "p_relegated": 0.0137,
+    "share": 0.0583
    },
    {
     "points": 43,
-    "p_relegated": 0.0103,
-    "share": 0.0677
+    "p_relegated": 0.0047,
+    "share": 0.0632
    },
    {
     "points": 44,
-    "p_relegated": 0.0023,
-    "share": 0.0659
+    "p_relegated": 0.0008,
+    "share": 0.0653
    },
    {
     "points": 45,
     "p_relegated": 0.0,
-    "share": 0.0649
+    "share": 0.0654
    },
    {
     "points": 46,
     "p_relegated": 0.0,
-    "share": 0.0592
+    "share": 0.0663
    },
    {
     "points": 47,
-    "p_relegated": 0.0009,
-    "share": 0.0534
+    "p_relegated": 0.0,
+    "share": 0.0649
    },
    {
     "points": 48,
     "p_relegated": 0.0,
-    "share": 0.0461
+    "share": 0.0597
    },
    {
     "points": 49,
     "p_relegated": 0.0,
-    "share": 0.0414
+    "share": 0.051
    },
    {
     "points": 50,
     "p_relegated": 0.0,
-    "share": 0.0359
+    "share": 0.0466
    },
    {
     "points": 51,
     "p_relegated": 0.0,
-    "share": 0.0283
+    "share": 0.0393
    },
    {
     "points": 52,
     "p_relegated": 0.0,
-    "share": 0.0239
+    "share": 0.0308
    },
    {
     "points": 53,
     "p_relegated": 0.0,
-    "share": 0.017
+    "share": 0.0261
    },
    {
     "points": 54,
     "p_relegated": 0.0,
-    "share": 0.0132
+    "share": 0.0218
    },
    {
     "points": 55,
     "p_relegated": 0.0,
-    "share": 0.0105
+    "share": 0.0179
+   },
+   {
+    "points": 56,
+    "p_relegated": 0.0,
+    "share": 0.0132
    }
   ],
   "next_match": {
-   "opponent": "SUN",
-   "venue": "H",
-   "p_win": 0.4467,
-   "p_draw": 0.26575,
-   "p_loss": 0.28755,
-   "rel_if_win": 0.12200582046115961,
-   "rel_if_draw": 0.19943555973659455,
-   "rel_if_loss": 0.2540427751695357,
-   "kickoff": "2026-12-30T19:30:00+00:00"
+   "opponent": "BHA",
+   "venue": "A",
+   "p_win": 0.2632,
+   "p_draw": 0.2507,
+   "p_loss": 0.4861,
+   "rel_if_win": 0.04046352583586626,
+   "rel_if_draw": 0.07877941763063423,
+   "rel_if_loss": 0.10769389014606048,
+   "kickoff": "2027-01-02T12:30:00+00:00"
   },
   "n_sims": 20000,
   "params": {
@@ -178,225 +173,225 @@
   }
  },
  "table": {
-  "position": 17,
-  "points": 14,
-  "gd": -12,
-  "played": 17,
-  "points_of_17th": 14,
-  "gap_to_17th": 0
+  "position": 15,
+  "points": 17,
+  "gd": -10,
+  "played": 18,
+  "points_of_17th": 16,
+  "gap_to_17th": -1
  },
  "tightness": {
-  "games": 17,
+  "games": 18,
   "current": {
    "season": "2627",
-   "spread": 25,
-   "std": 7.34,
+   "spread": 28,
+   "std": 7.98,
    "draw_rate": 0.294,
    "teams": 20
   },
   "n_seasons": 27,
-  "rank_spread": 3,
-  "rank_std": 6,
+  "rank_spread": 7,
+  "rank_std": 7,
   "rank_draws": 5,
   "seasons": [
    {
     "season": "0001",
-    "spread": 29,
-    "std": 7.22,
-    "draw_rate": 0.262,
+    "spread": 28,
+    "std": 7.3,
+    "draw_rate": 0.261,
     "teams": 20
    },
    {
     "season": "0102",
     "spread": 24,
-    "std": 6.61,
-    "draw_rate": 0.306,
+    "std": 6.66,
+    "draw_rate": 0.297,
     "teams": 20
    },
    {
     "season": "0203",
-    "spread": 22,
-    "std": 6.61,
-    "draw_rate": 0.221,
+    "spread": 23,
+    "std": 6.74,
+    "draw_rate": 0.231,
     "teams": 20
    },
    {
     "season": "0304",
     "spread": 29,
-    "std": 7.79,
-    "draw_rate": 0.268,
+    "std": 8.05,
+    "draw_rate": 0.269,
     "teams": 20
    },
    {
     "season": "0405",
-    "spread": 30,
-    "std": 8.0,
-    "draw_rate": 0.324,
+    "spread": 33,
+    "std": 8.83,
+    "draw_rate": 0.311,
     "teams": 20
    },
    {
     "season": "0506",
-    "spread": 41,
-    "std": 9.52,
+    "spread": 43,
+    "std": 10.22,
     "draw_rate": 0.197,
     "teams": 20
    },
    {
     "season": "0607",
     "spread": 33,
-    "std": 8.01,
-    "draw_rate": 0.259,
+    "std": 8.25,
+    "draw_rate": 0.25,
     "teams": 20
    },
    {
     "season": "0708",
-    "spread": 34,
-    "std": 9.55,
-    "draw_rate": 0.253,
+    "spread": 36,
+    "std": 10.07,
+    "draw_rate": 0.258,
     "teams": 20
    },
    {
     "season": "0809",
-    "spread": 26,
+    "spread": 24,
     "std": 7.21,
     "draw_rate": 0.253,
     "teams": 20
    },
    {
     "season": "0910",
-    "spread": 29,
-    "std": 7.94,
-    "draw_rate": 0.229,
+    "spread": 27,
+    "std": 8.2,
+    "draw_rate": 0.236,
     "teams": 20
    },
    {
     "season": "1011",
     "spread": 25,
-    "std": 6.34,
-    "draw_rate": 0.329,
+    "std": 6.47,
+    "draw_rate": 0.322,
     "teams": 20
    },
    {
     "season": "1112",
     "spread": 34,
-    "std": 9.66,
-    "draw_rate": 0.232,
+    "std": 10.01,
+    "draw_rate": 0.258,
     "teams": 20
    },
    {
     "season": "1213",
-    "spread": 33,
-    "std": 8.1,
-    "draw_rate": 0.312,
+    "spread": 34,
+    "std": 8.7,
+    "draw_rate": 0.308,
     "teams": 20
    },
    {
     "season": "1314",
     "spread": 26,
-    "std": 8.46,
-    "draw_rate": 0.241,
+    "std": 8.79,
+    "draw_rate": 0.233,
     "teams": 20
    },
    {
     "season": "1415",
-    "spread": 32,
-    "std": 8.21,
-    "draw_rate": 0.276,
+    "spread": 35,
+    "std": 9.1,
+    "draw_rate": 0.261,
     "teams": 20
    },
    {
     "season": "1516",
-    "spread": 31,
-    "std": 7.68,
-    "draw_rate": 0.282,
+    "spread": 30,
+    "std": 7.81,
+    "draw_rate": 0.283,
     "teams": 20
    },
    {
     "season": "1617",
-    "spread": 31,
-    "std": 8.78,
-    "draw_rate": 0.235,
+    "spread": 34,
+    "std": 9.81,
+    "draw_rate": 0.228,
     "teams": 20
    },
    {
     "season": "1718",
-    "spread": 37,
-    "std": 9.76,
-    "draw_rate": 0.241,
+    "spread": 40,
+    "std": 10.46,
+    "draw_rate": 0.233,
     "teams": 20
    },
    {
     "season": "1819",
-    "spread": 36,
-    "std": 10.74,
-    "draw_rate": 0.2,
+    "spread": 38,
+    "std": 11.09,
+    "draw_rate": 0.194,
     "teams": 20
    },
    {
     "season": "1920",
     "spread": 40,
-    "std": 9.07,
-    "draw_rate": 0.253,
+    "std": 9.45,
+    "draw_rate": 0.244,
     "teams": 20
    },
    {
     "season": "2021",
-    "spread": 34,
-    "std": 9.07,
-    "draw_rate": 0.241,
+    "spread": 33,
+    "std": 9.12,
+    "draw_rate": 0.242,
     "teams": 20
    },
    {
     "season": "2122",
-    "spread": 31,
-    "std": 9.08,
-    "draw_rate": 0.268,
+    "spread": 34,
+    "std": 9.73,
+    "draw_rate": 0.267,
     "teams": 20
    },
    {
     "season": "2223",
-    "spread": 32,
-    "std": 9.02,
-    "draw_rate": 0.229,
+    "spread": 35,
+    "std": 9.58,
+    "draw_rate": 0.228,
     "teams": 20
    },
    {
     "season": "2324",
     "spread": 31,
-    "std": 9.3,
-    "draw_rate": 0.194,
+    "std": 9.29,
+    "draw_rate": 0.2,
     "teams": 20
    },
    {
     "season": "2425",
-    "spread": 36,
-    "std": 8.54,
-    "draw_rate": 0.274,
+    "spread": 39,
+    "std": 9.1,
+    "draw_rate": 0.272,
     "teams": 20
    },
    {
     "season": "2526",
-    "spread": 37,
-    "std": 8.51,
-    "draw_rate": 0.218,
+    "spread": 40,
+    "std": 9.31,
+    "draw_rate": 0.217,
     "teams": 20
    },
    {
     "season": "2627",
-    "spread": 25,
-    "std": 7.34,
+    "spread": 28,
+    "std": 7.98,
     "draw_rate": 0.294,
     "teams": 20
    }
   ]
  },
  "kalshi": {
-  "p": 0.125,
-  "bid": 0.12,
-  "ask": 0.13,
-  "last": 0.13,
+  "p": 0.085,
+  "bid": 0.07,
+  "ask": 0.1,
+  "last": 0.08,
   "stale": false,
-  "fetched": "2026-12-30T04:01:06.243372+00:00",
+  "fetched": "2026-12-31T04:00:53.580728+00:00",
   "market": "KXEPLRELEGATION-27-MUN",
   "url": "https://kalshi.com/markets/kxeplrelegation/epl-relegation"
  },
